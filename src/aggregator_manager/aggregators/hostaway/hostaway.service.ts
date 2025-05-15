@@ -424,8 +424,9 @@ export class HostawayService extends AggregatorService {
 				);
 				const individualListingPromises = partner.includeListingIds.map(async (listingId) => {
 					try {
+						// includeResources=1 is required to get images, ammenities and some other data
 						const singleListingResponse = await parseResponse(
-							this.axios.get(`/listings/${listingId}`, {
+							this.axios.get(`/listings/${listingId}?includeResources=1`, {
 								headers: await this.getAuthHeaders(partner),
 							}),
 						);
