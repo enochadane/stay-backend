@@ -1,0 +1,40 @@
+services:
+  mongo-db:
+    image: mongo:8
+    platform: linux/arm64
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+      - MONGO_INITDB_DATABASE=stayapp
+    ports:
+      - 27017:27017
+    volumes:
+      - ./.local/mongodata:/data/db
+      - ./.sql/mongo:/docker-entrypoint-initdb.d
+
+  pg-db:
+    hostname: postgres
+    platform: linux/arm64
+    image: postgres:17
+    ports:
+      - "5440:5432"
+    environment:
+      POSTGRES_USER: doadmin
+      POSTGRES_PASSWORD: root
+    volumes:
+      - ./.local/pgdata:/var/lib/postgresql/data
+      - ./.sql/pg:/docker-entrypoint-initdb.d
+
+  redis-db:
+    image: redis:7-alpine
+    platform: linux/arm64
+    ports:
+      - "6379:6379"
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - ./.local/redis-data:/data
+
+networks:
+  default:
+    driver: bridge

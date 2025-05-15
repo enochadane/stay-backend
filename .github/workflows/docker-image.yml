@@ -1,0 +1,96 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "master", "staging" ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{github.repository}}
+
+jobs:
+
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set Docker Tag
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/master" ]; then
+            echo "DOCKER_TAG=production" >> $GITHUB_ENV
+          else
+            BRANCH_NAME=$(echo "${{ github.ref }}" | sed -e 's,refs/heads/,,')
+            echo "DOCKER_TAG=$BRANCH_NAME" >> $GITHUB_ENV
+          fi
+
+      - name: Docker Registry Login
+        uses: docker/login-action@v2.1.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # - name: Print
+      #   run: env | sort
+
+      - name: Docker Metadata action
+        uses: docker/metadata-action@v4.1.1
+        id: meta
+        with:
+          images: ${{ env.REGISTRY }}/${{env.IMAGE_NAME}}
+
+      - name: Setup Commit SHA Variable
+        run: |
+          echo "REPO_GITSHA=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+
+      - name: Setup Image Repository Variable
+        run: |
+          MY_REPO_URL="${REGISTRY}/${IMAGE_NAME}"
+          echo "REPO_URL=$(echo -n ${MY_REPO_URL,,})" >> $GITHUB_ENV
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v3
+        with:
+          context: .
+          push: true
+          tags: ${{ env.REPO_URL}}:latest-${{ env.DOCKER_TAG }},${{ env.REPO_URL}}:${{ env.REPO_GITSHA }}-${{ env.DOCKER_TAG }}
+
+
+      - name: Send Slack Success Notification
+        if: ${{ success() }}
+        uses: slackapi/slack-github-action@v2.0.0
+        with:
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          payload: |
+            channel: stayapp-cicd-notices
+            text: ":white_check_mark: Build of ${{github.head_ref}} successful!"
+            attachments:
+              - color: 4CBB17
+                fields:
+                  - title: ""
+                    short: false
+                    value: "PR: ${{ github.event.pull_request.html_url || github.event.head_commit.url }}\nGITSHA: ${{env.REPO_GITSHA}}\nACTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+
+      - name: Send Dockerization Failed Notification
+        if: ${{ failure() }}
+        uses: slackapi/slack-github-action@v2.0.0
+        with:
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          payload: |
+            channel: stayapp-cicd-notices
+            text: "Production dockerization failure of ${{github.head_ref}}"
+            attachments:
+              - color: EE4B2B
+                fields:
+                  - title: ""
+                    short: false
+                    value: "PR: ${{ github.event.pull_request.html_url || github.event.head_commit.url }}\n\nACTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+
+

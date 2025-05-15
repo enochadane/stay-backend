@@ -1,0 +1,940 @@
+[
+    {
+        "parent_subcategory_locale_key": "accessible-bathroom",
+        "subcategory_name_en": "Accessible Bathroom",
+        "slug": "accessibility/accessible_bathroom"
+    },
+    {
+        "parent_subcategory_locale_key": "accessible-parking",
+        "subcategory_name_en": "Accessible Parking",
+        "slug": "parking/parking_accessible"
+    },
+    {
+        "parent_subcategory_locale_key": "accessible-property",
+        "amenity_detail_locale_key": "accessible-property-note",
+        "subcategory_name_en": "Accessible property",
+        "slug": "accessibility/wheelchair_accessible"
+    },
+    {
+        "parent_subcategory_locale_key": "air-conditioning",
+        "subcategory_name_en": "Air Conditioning",
+        "slug": "essentials/air_conditioning"
+    },
+    {
+        "parent_subcategory_locale_key": "air-hockey-table",
+        "subcategory_name_en": "Air Hockey Table"
+    },
+    {
+        "parent_subcategory_locale_key": "airport-shuttle",
+        "subcategory_name_en": "Airport Shuttle",
+        "slug": "services/airport_shuttle"
+    },
+    {
+        "parent_subcategory_locale_key": "arcade-on-site",
+        "subcategory_name_en": "Arcade -- On Site"
+    },
+    {
+        "parent_subcategory_locale_key": "atm-on-site",
+        "subcategory_name_en": "ATM -- On Site",
+        "slug": "essentials/atm"
+    },
+    {
+        "parent_subcategory_locale_key": "baby-gates",
+        "subcategory_name_en": "Baby gates",
+        "slug": "family/baby_gates"
+    },
+    {
+        "parent_subcategory_locale_key": "backyard",
+        "amenity_detail_locale_key": "backyard-access",
+        "subcategory_name_en": "Backyard",
+        "slug": "outdoor/private_yard"
+    },
+    {
+        "parent_subcategory_locale_key": "badminton-set",
+        "subcategory_name_en": "Badminton Set",
+        "slug": "sports_recreation/badminton"
+    },
+    {
+        "parent_subcategory_locale_key": "balcony",
+        "amenity_detail_locale_key": "balcony-note",
+        "subcategory_name_en": "Balcony",
+        "slug": "outdoor/balcony"
+    },
+    {
+        "parent_subcategory_locale_key": "basketball",
+        "subcategory_name_en": "Basketball",
+        "slug": "sports_recreation/basketball"
+    },
+    {
+        "parent_subcategory_locale_key": "bathroom",
+        "amenity_detail_locale_key": "bathroom-access",
+        "subcategory_name_en": "Bathroom",
+        "slug": "bathroom/private_bathroom"
+    },
+    {
+        "parent_subcategory_locale_key": "bathroom",
+        "amenity_detail_locale_key": "bathroom-details",
+        "subcategory_name_en": "Bathroom",
+        "slug": "bathroom/private_bathroom"
+    },
+    {
+        "parent_subcategory_locale_key": "bbq",
+        "amenity_detail_locale_key": "bbq-access",
+        "subcategory_name_en": "BBQ",
+        "slug": "outdoor/bbq_facilities"
+    },
+    {
+        "parent_subcategory_locale_key": "bbq",
+        "amenity_detail_locale_key": "bbq-note",
+        "subcategory_name_en": "BBQ",
+        "slug": "outdoor/bbq_facilities"
+    },
+    {
+        "parent_subcategory_locale_key": "beach-access",
+        "amenity_detail_locale_key": "beach-access-note",
+        "subcategory_name_en": "Beach Access",
+        "slug": "outdoor/private_beach"
+    },
+    {
+        "parent_subcategory_locale_key": "beach-view",
+        "amenity_detail_locale_key": "beach-view-note",
+        "subcategory_name_en": "Beach View",
+        "slug": "views_location/beach_view"
+    },
+    {
+        "parent_subcategory_locale_key": "beachfront",
+        "amenity_detail_locale_key": "beachfront-note",
+        "subcategory_name_en": "Beachfront",
+        "slug": "views_location/beachfront"
+    },
+    {
+        "parent_subcategory_locale_key": "bicycle-rental",
+        "subcategory_name_en": "Bicycle Rental",
+        "slug": "outdoor/bike_rental"
+    },
+    {
+        "parent_subcategory_locale_key": "bidet",
+        "subcategory_name_en": "Bidet",
+        "slug": "bathroom/bidet"
+    },
+    {
+        "parent_subcategory_locale_key": "bike-storage",
+        "subcategory_name_en": "Bike Storage",
+        "slug": "outdoor/bike_storage"
+    },
+    {
+        "parent_subcategory_locale_key": "blender",
+        "subcategory_name_en": "Blender",
+        "slug": "kitchen/blender"
+    },
+    {
+        "parent_subcategory_locale_key": "blu-ray-player",
+        "subcategory_name_en": "Blu-ray Player",
+        "slug": "entertainment/bluray_player"
+    },
+    {
+        "parent_subcategory_locale_key": "board-games",
+        "amenity_detail_locale_key": "board-games-note",
+        "subcategory_name_en": "Board games",
+        "slug": "entertainment/board_games"
+    },
+    {
+        "parent_subcategory_locale_key": "boat-dock",
+        "subcategory_name_en": "Boat Dock"
+    },
+    {
+        "parent_subcategory_locale_key": "boat-rentals",
+        "amenity_detail_locale_key": "boat-note",
+        "subcategory_name_en": "Boat Rentals",
+        "slug": "outdoor/boat_rentals"
+    },
+    {
+        "parent_subcategory_locale_key": "bocce-ball",
+        "subcategory_name_en": "Bocce Ball"
+    },
+    {
+        "parent_subcategory_locale_key": "book-collection",
+        "subcategory_name_en": "Book Collection",
+        "slug": "entertainment/books"
+    },
+    {
+        "parent_subcategory_locale_key": "breakfast",
+        "subcategory_name_en": "Breakfast",
+        "slug": "services/breakfast"
+    },
+    {
+        "parent_subcategory_locale_key": "carbon-monoxide-alarm",
+        "subcategory_name_en": "Carbon monoxide alarm",
+        "slug": "safety/carbon_monoxide_detector"
+    },
+    {
+        "parent_subcategory_locale_key": "cashless-transactions",
+        "subcategory_name_en": "Cashless Transactions",
+        "slug": "essentials/cashless_transactions"
+    },
+    {
+        "parent_subcategory_locale_key": "cd-player",
+        "subcategory_name_en": "CD Player",
+        "slug": "entertainment/cd_player"
+    },
+    {
+        "parent_subcategory_locale_key": "chef",
+        "subcategory_name_en": "Chef"
+    },
+    {
+        "parent_subcategory_locale_key": "city-view",
+        "amenity_detail_locale_key": "city-view-note",
+        "subcategory_name_en": "City View",
+        "slug": "views_location/city_view"
+    },
+    {
+        "parent_subcategory_locale_key": "cleaned-and-disinfected",
+        "subcategory_name_en": "Cleaned and Disinfected",
+        "slug": "covid_safety/professional_cleaning"
+    },
+    {
+        "parent_subcategory_locale_key": "coffee-maker",
+        "subcategory_name_en": "Coffee Maker",
+        "slug": "kitchen/coffee_maker"
+    },
+    {
+        "parent_subcategory_locale_key": "computer",
+        "subcategory_name_en": "Computer",
+        "slug": "business/computer"
+    },
+    {
+        "parent_subcategory_locale_key": "cooking-basics",
+        "amenity_detail_locale_key": "cooking-basics-note",
+        "subcategory_name_en": "Cooking basics",
+        "slug": "kitchen/kitchen_utensils"
+    },
+    {
+        "parent_subcategory_locale_key": "cooling",
+        "amenity_detail_locale_key": "cooling-type",
+        "subcategory_name_en": "Cooling",
+        "slug": "essentials/air_conditioning"
+    },
+    {
+        "parent_subcategory_locale_key": "crib",
+        "subcategory_name_en": "Crib",
+        "slug": "family/crib"
+    },
+    {
+        "parent_subcategory_locale_key": "croquet-set",
+        "subcategory_name_en": "Croquet Set"
+    },
+    {
+        "parent_subcategory_locale_key": "cycling",
+        "subcategory_name_en": "Cycling"
+    },
+    {
+        "parent_subcategory_locale_key": "daily-housekeeping",
+        "subcategory_name_en": "Daily Housekeeping",
+        "slug": "services/daily_cleaning"
+    },
+    {
+        "parent_subcategory_locale_key": "daily-housekeeping-free",
+        "subcategory_name_en": "Daily Housekeeping Free",
+        "slug": "services/daily_housekeeping_free"
+    },
+    {
+        "parent_subcategory_locale_key": "darts",
+        "subcategory_name_en": "Darts",
+        "slug": "entertainment/darts"
+    },
+    {
+        "parent_subcategory_locale_key": "deck",
+        "amenity_detail_locale_key": "deck-access",
+        "subcategory_name_en": "Deck",
+        "slug": "outdoor/outdoor_furniture"
+    },
+    {
+        "parent_subcategory_locale_key": "deck",
+        "amenity_detail_locale_key": "deck-note",
+        "subcategory_name_en": "Deck",
+        "slug": "outdoor/outdoor_furniture"
+    },
+    {
+        "parent_subcategory_locale_key": "desk-chair",
+        "subcategory_name_en": "Desk Chair",
+        "slug": "business/desk_chair"
+    },
+    {
+        "parent_subcategory_locale_key": "dining-area",
+        "subcategory_name_en": "Dining Area",
+        "slug": "kitchen/dining_area"
+    },
+    {
+        "parent_subcategory_locale_key": "dining-table",
+        "subcategory_name_en": "Dining Table",
+        "slug": "kitchen/dining_table"
+    },
+    {
+        "parent_subcategory_locale_key": "dishes-and-silverware",
+        "amenity_detail_locale_key": "dishes-and-silverware-note",
+        "subcategory_name_en": "Dishes and silverware",
+        "slug": "kitchen/kitchenware"
+    },
+    {
+        "parent_subcategory_locale_key": "dishwasher",
+        "subcategory_name_en": "Dishwasher",
+        "slug": "kitchen/dishwasher"
+    },
+    {
+        "parent_subcategory_locale_key": "dvd-player",
+        "subcategory_name_en": "DVD Player",
+        "slug": "entertainment/dvd_player"
+    },
+    {
+        "parent_subcategory_locale_key": "dvd-rentals-on-site",
+        "subcategory_name_en": "DVD Rentals -- On Site"
+    },
+    {
+        "parent_subcategory_locale_key": "electric-kettle",
+        "subcategory_name_en": "Electric Kettle",
+        "slug": "kitchen/electric_kettle"
+    },
+    {
+        "parent_subcategory_locale_key": "elevator",
+        "subcategory_name_en": "Elevator",
+        "slug": "essentials/elevator"
+    },
+    {
+        "parent_subcategory_locale_key": "ev-charger",
+        "amenity_detail_locale_key": "ev-charger-note",
+        "subcategory_name_en": "EV charger"
+    },
+    {
+        "parent_subcategory_locale_key": "events-allowed",
+        "subcategory_name_en": "Events Allowed"
+    },
+    {
+        "parent_subcategory_locale_key": "extra",
+        "amenity_detail_locale_key": "extra-access",
+        "subcategory_name_en": "Extra"
+    },
+    {
+        "parent_subcategory_locale_key": "extra",
+        "amenity_detail_locale_key": "extra-free-or-paid",
+        "subcategory_name_en": "Extra"
+    },
+    {
+        "parent_subcategory_locale_key": "extra",
+        "amenity_detail_locale_key": "extra-name",
+        "subcategory_name_en": "Extra"
+    },
+    {
+        "parent_subcategory_locale_key": "fenced-yard",
+        "subcategory_name_en": "Fenced Yard",
+        "slug": "outdoor/fenced_yard"
+    },
+    {
+        "parent_subcategory_locale_key": "fire-extinguisher",
+        "amenity_detail_locale_key": "fire-extinguisher-location",
+        "subcategory_name_en": "Fire extinguisher",
+        "slug": "safety/fire_extinguisher"
+    },
+    {
+        "parent_subcategory_locale_key": "firepit",
+        "amenity_detail_locale_key": "firepit-access",
+        "subcategory_name_en": "Firepit"
+    },
+    {
+        "parent_subcategory_locale_key": "firepit",
+        "amenity_detail_locale_key": "firepit-note",
+        "subcategory_name_en": "Firepit"
+    },
+    {
+        "parent_subcategory_locale_key": "fireplace",
+        "amenity_detail_locale_key": "fireplace-note",
+        "subcategory_name_en": "Fireplace"
+    },
+    {
+        "parent_subcategory_locale_key": "first-aid-kit",
+        "amenity_detail_locale_key": "first-aid-kit-location",
+        "subcategory_name_en": "First aid kit",
+        "slug": "safety/first_aid_kit"
+    },
+    {
+        "parent_subcategory_locale_key": "first-aid-kit",
+        "amenity_detail_locale_key": "first-aid-kit-note",
+        "subcategory_name_en": "First aid kit",
+        "slug": "safety/first_aid_kit"
+    },
+    {
+        "parent_subcategory_locale_key": "fishing",
+        "subcategory_name_en": "Fishing"
+    },
+    {
+        "parent_subcategory_locale_key": "foosball-table",
+        "amenity_detail_locale_key": "foosball-table-note",
+        "subcategory_name_en": "Foosball table"
+    },
+    {
+        "parent_subcategory_locale_key": "freezer",
+        "subcategory_name_en": "Freezer",
+        "slug": "kitchen/freezer"
+    },
+    {
+        "parent_subcategory_locale_key": "garage",
+        "subcategory_name_en": "Garage",
+        "slug": "parking/parking_garage"
+    },
+    {
+        "parent_subcategory_locale_key": "garden",
+        "subcategory_name_en": "Garden",
+        "slug": "outdoor/garden"
+    },
+    {
+        "parent_subcategory_locale_key": "general-store-on-site",
+        "subcategory_name_en": "General Store -- On Site",
+        "slug": "essentials/general_store"
+    },
+    {
+        "parent_subcategory_locale_key": "golf-course",
+        "amenity_detail_locale_key": "golf-note",
+        "subcategory_name_en": "Golf Course",
+        "slug": "sports_recreation/golf_course"
+    },
+    {
+        "parent_subcategory_locale_key": "grocery-store-nearby",
+        "subcategory_name_en": "Grocery Store Nearby",
+        "slug": "essentials/grocery_store_nearby"
+    },
+    {
+        "parent_subcategory_locale_key": "gym",
+        "amenity_detail_locale_key": "gym-access",
+        "subcategory_name_en": "Gym",
+        "slug": "sports_recreation/gym"
+    },
+    {
+        "parent_subcategory_locale_key": "gym",
+        "amenity_detail_locale_key": "gym-note",
+        "subcategory_name_en": "Gym",
+        "slug": "sports_recreation/gym"
+    },
+    {
+        "parent_subcategory_locale_key": "hangers",
+        "amenity_detail_locale_key": "hangers-note",
+        "subcategory_name_en": "Hangers"
+    },
+    {
+        "parent_subcategory_locale_key": "heating",
+        "amenity_detail_locale_key": "heating-type",
+        "subcategory_name_en": "Heating",
+        "slug": "essentials/heating"
+    },
+    {
+        "parent_subcategory_locale_key": "high-chair",
+        "subcategory_name_en": "High chair",
+        "slug": "family/high_chair"
+    },
+    {
+        "parent_subcategory_locale_key": "hiking",
+        "subcategory_name_en": "Hiking"
+    },
+    {
+        "parent_subcategory_locale_key": "hot-tub",
+        "amenity_detail_locale_key": "hot-tub-access",
+        "subcategory_name_en": "Hot tub"
+    },
+    {
+        "parent_subcategory_locale_key": "hot-tub",
+        "amenity_detail_locale_key": "hot-tub-note",
+        "subcategory_name_en": "Hot tub"
+    },
+    {
+        "parent_subcategory_locale_key": "humidifier",
+        "subcategory_name_en": "Humidifier",
+        "slug": "essentials/humidifier"
+    },
+    {
+        "parent_subcategory_locale_key": "ice-maker",
+        "subcategory_name_en": "Ice Maker"
+    },
+    {
+        "parent_subcategory_locale_key": "ice-skating",
+        "subcategory_name_en": "Ice Skating"
+    },
+    {
+        "parent_subcategory_locale_key": "internet",
+        "subcategory_name_en": "Internet",
+        "slug": "essentials/wifi"
+    },
+    {
+        "parent_subcategory_locale_key": "ipod-dock",
+        "subcategory_name_en": "iPod Dock",
+        "slug": "entertainment/ipod_dock"
+    },
+    {
+        "parent_subcategory_locale_key": "iron",
+        "amenity_detail_locale_key": "iron-note",
+        "subcategory_name_en": "Iron",
+        "slug": "essentials/iron"
+    },
+    {
+        "parent_subcategory_locale_key": "ironing-board",
+        "amenity_detail_locale_key": "ironing-board-note",
+        "subcategory_name_en": "Ironing board",
+        "slug": "essentials/ironing_service"
+    },
+    {
+        "parent_subcategory_locale_key": "jacuzzi-tub",
+        "subcategory_name_en": "Jacuzzi Tub"
+    },
+    {
+        "parent_subcategory_locale_key": "jet-skiing",
+        "subcategory_name_en": "Jet Skiing",
+        "slug": "outdoor/jet_skiing"
+    },
+    {
+        "parent_subcategory_locale_key": "karaoke",
+        "subcategory_name_en": "Karaoke",
+        "slug": "entertainment/karaoke"
+    },
+    {
+        "parent_subcategory_locale_key": "kayaking-nearby",
+        "subcategory_name_en": "Kayaking Nearby",
+        "slug": "outdoor/kayaking"
+    },
+    {
+        "parent_subcategory_locale_key": "kitchen",
+        "amenity_detail_locale_key": "kitchen-note",
+        "subcategory_name_en": "Kitchen",
+        "slug": "kitchen/kitchen_utensils"
+    },
+    {
+        "parent_subcategory_locale_key": "kitchen",
+        "amenity_detail_locale_key": "kitchen-type",
+        "subcategory_name_en": "Kitchen",
+        "slug": "kitchen/kitchen_utensils"
+    },
+    {
+        "parent_subcategory_locale_key": "lake-view",
+        "amenity_detail_locale_key": "lake-view-note",
+        "subcategory_name_en": "Lake view",
+        "slug": "views_location/lake_view"
+    },
+    {
+        "parent_subcategory_locale_key": "laundry",
+        "amenity_detail_locale_key": "laundry-access",
+        "subcategory_name_en": "Laundry",
+        "slug": "essentials/washing_machine"
+    },
+    {
+        "parent_subcategory_locale_key": "laundry",
+        "amenity_detail_locale_key": "laundry-details",
+        "subcategory_name_en": "Laundry",
+        "slug": "essentials/washing_machine"
+    },
+    {
+        "parent_subcategory_locale_key": "laundry",
+        "amenity_detail_locale_key": "laundry-free-or-paid",
+        "subcategory_name_en": "Laundry",
+        "slug": "services/free_laundry"
+    },
+    {
+        "parent_subcategory_locale_key": "laundry",
+        "amenity_detail_locale_key": "laundry-note",
+        "subcategory_name_en": "Laundry",
+        "slug": "essentials/washing_machine"
+    },
+    {
+        "parent_subcategory_locale_key": "linens-and-towels",
+        "subcategory_name_en": "Linens and towels",
+        "slug": "bedroom/bed_linen"
+    },
+    {
+        "parent_subcategory_locale_key": "linens-hi-temp-wash",
+        "subcategory_name_en": "Linens Hi-Temp Wash"
+    },
+    {
+        "parent_subcategory_locale_key": "loft",
+        "subcategory_name_en": "Loft",
+        "slug": "essentials/loft"
+    },
+    {
+        "parent_subcategory_locale_key": "luggage-drop-off",
+        "amenity_detail_locale_key": "luggage-drop-off-note",
+        "subcategory_name_en": "Luggage drop-off",
+        "slug": "essentials/luggage_drop_off"
+    },
+    {
+        "parent_subcategory_locale_key": "massage-on-site",
+        "subcategory_name_en": "Massage -- On Site",
+        "slug": "services/massage"
+    },
+    {
+        "parent_subcategory_locale_key": "microwave",
+        "subcategory_name_en": "Microwave",
+        "slug": "kitchen/microwave"
+    },
+    {
+        "parent_subcategory_locale_key": "mini-bar",
+        "subcategory_name_en": "Mini-Bar",
+        "slug": "dining/mini_bar"
+    },
+    {
+        "parent_subcategory_locale_key": "mini-golf",
+        "subcategory_name_en": "Mini Golf"
+    },
+    {
+        "parent_subcategory_locale_key": "mountain-climbing",
+        "subcategory_name_en": "Mountain Climbing"
+    },
+    {
+        "parent_subcategory_locale_key": "movie-collection",
+        "subcategory_name_en": "Movie Collection"
+    },
+    {
+        "parent_subcategory_locale_key": "non-smoking",
+        "subcategory_name_en": "Non Smoking",
+        "slug": "essentials/non_smoking"
+    },
+    {
+        "parent_subcategory_locale_key": "oceanfront",
+        "subcategory_name_en": "Oceanfront",
+        "slug": "views_location/waterfront"
+    },
+    {
+        "parent_subcategory_locale_key": "outdoor-playground",
+        "amenity_detail_locale_key": "outdoor-playground-note",
+        "subcategory_name_en": "Outdoor playground",
+        "slug": "outdoor/outdoor_playground"
+    },
+    {
+        "parent_subcategory_locale_key": "oven",
+        "subcategory_name_en": "Oven",
+        "slug": "kitchen/oven"
+    },
+    {
+        "parent_subcategory_locale_key": "parking",
+        "amenity_detail_locale_key": "parking-access",
+        "subcategory_name_en": "Parking",
+        "slug": "parking/parking_free"
+    },
+    {
+        "parent_subcategory_locale_key": "parking",
+        "amenity_detail_locale_key": "parking-details",
+        "subcategory_name_en": "Parking",
+        "slug": "parking/parking_free"
+    },
+    {
+        "parent_subcategory_locale_key": "parking",
+        "amenity_detail_locale_key": "parking-free-or-paid",
+        "subcategory_name_en": "Parking",
+        "slug": "parking/parking_free"
+    },
+    {
+        "parent_subcategory_locale_key": "patio",
+        "amenity_detail_locale_key": "patio-access",
+        "subcategory_name_en": "Patio",
+        "slug": "outdoor/outdoor_furniture"
+    },
+    {
+        "parent_subcategory_locale_key": "pets",
+        "subcategory_name_en": "",
+        "slug": "family/pets_ok"
+    },
+    {
+        "parent_subcategory_locale_key": "pets-ok",
+        "subcategory_name_en": "Pets OK",
+        "slug": "family/pets_ok"
+    },
+    {
+        "parent_subcategory_locale_key": "piano",
+        "subcategory_name_en": "Piano",
+        "slug": "entertainment/piano"
+    },
+    {
+        "parent_subcategory_locale_key": "ping-pong-table",
+        "amenity_detail_locale_key": "ping-pong-table-note",
+        "subcategory_name_en": "Ping-pong table"
+    },
+    {
+        "parent_subcategory_locale_key": "poker-table",
+        "subcategory_name_en": "Poker Table",
+        "slug": "entertainment/poker_table"
+    },
+    {
+        "parent_subcategory_locale_key": "pool",
+        "amenity_detail_locale_key": "pool-note",
+        "subcategory_name_en": "Pool",
+        "slug": "outdoor/pool"
+    },
+    {
+        "parent_subcategory_locale_key": "pool-table",
+        "amenity_detail_locale_key": "pool-table-note",
+        "subcategory_name_en": "Pool table"
+    },
+    {
+        "parent_subcategory_locale_key": "printer",
+        "subcategory_name_en": "Printer",
+        "slug": "business/printer"
+    },
+    {
+        "parent_subcategory_locale_key": "private-entrance",
+        "subcategory_name_en": "Private Entrance",
+        "slug": "essentials/private_entrance"
+    },
+    {
+        "parent_subcategory_locale_key": "private-yard",
+        "subcategory_name_en": "Private Yard",
+        "slug": "outdoor/private_yard"
+    },
+    {
+        "parent_subcategory_locale_key": "refrigerator",
+        "subcategory_name_en": "Refrigerator",
+        "slug": "kitchen/refrigerator"
+    },
+    {
+        "parent_subcategory_locale_key": "resort-activities-on-site",
+        "subcategory_name_en": "Resort Activities -- On Site"
+    },
+    {
+        "parent_subcategory_locale_key": "restaurant-and-bar-on-site",
+        "subcategory_name_en": "Restaurant and Bar -- On Site",
+        "slug": "dining/restaurant"
+    },
+    {
+        "parent_subcategory_locale_key": "rocking-chair",
+        "subcategory_name_en": "Rocking chair",
+        "slug": "family/rocking_chair"
+    },
+    {
+        "parent_subcategory_locale_key": "safe",
+        "subcategory_name_en": "Safe",
+        "slug": "safety/safe"
+    },
+    {
+        "parent_subcategory_locale_key": "safety-protocol",
+        "subcategory_name_en": "Safety Protocol",
+        "slug": "safety/safety_protocol"
+    },
+    {
+        "parent_subcategory_locale_key": "sailing",
+        "subcategory_name_en": "Sailing"
+    },
+    {
+        "parent_subcategory_locale_key": "sauna",
+        "amenity_detail_locale_key": "sauna-note",
+        "subcategory_name_en": "Sauna",
+        "slug": "sports_recreation/sauna"
+    },
+    {
+        "parent_subcategory_locale_key": "screened-in-porch",
+        "subcategory_name_en": "Screened-in porch"
+    },
+    {
+        "parent_subcategory_locale_key": "security-alarm",
+        "subcategory_name_en": "Security Alarm",
+        "slug": "safety/security_alarm"
+    },
+    {
+        "parent_subcategory_locale_key": "self-check-in",
+        "subcategory_name_en": "Self check-in",
+        "slug": "essentials/self_checkin"
+    },
+    {
+        "parent_subcategory_locale_key": "shuffle-board-on-site",
+        "subcategory_name_en": "Shuffle Board -- On Site",
+        "slug": "sports_recreation/shuffle_board"
+    },
+    {
+        "parent_subcategory_locale_key": "shuttle-service",
+        "subcategory_name_en": "Shuttle Service",
+        "slug": "services/shuttle_service"
+    },
+    {
+        "parent_subcategory_locale_key": "ski-area",
+        "subcategory_name_en": "Ski Area"
+    },
+    {
+        "parent_subcategory_locale_key": "ski-cross-country",
+        "subcategory_name_en": "Ski Cross Country"
+    },
+    {
+        "parent_subcategory_locale_key": "ski-in-ski-out",
+        "amenity_detail_locale_key": "ski-in-out-note",
+        "subcategory_name_en": "Ski-in/Ski-out",
+        "slug": "sports_recreation/ski_in_out"
+    },
+    {
+        "parent_subcategory_locale_key": "ski-rental",
+        "subcategory_name_en": "Ski Rental"
+    },
+    {
+        "parent_subcategory_locale_key": "ski-shuttle",
+        "subcategory_name_en": "Ski Shuttle",
+        "slug": "services/ski_shuttle"
+    },
+    {
+        "parent_subcategory_locale_key": "ski-storage",
+        "subcategory_name_en": "Ski Storage"
+    },
+    {
+        "parent_subcategory_locale_key": "skiing",
+        "subcategory_name_en": "Skiing"
+    },
+    {
+        "parent_subcategory_locale_key": "smoke-alarm",
+        "subcategory_name_en": "Smoke alarm",
+        "slug": "safety/smoke_detector"
+    },
+    {
+        "parent_subcategory_locale_key": "solarium",
+        "subcategory_name_en": "Solarium",
+        "slug": "sports_recreation/solarium"
+    },
+    {
+        "parent_subcategory_locale_key": "spa-services",
+        "amenity_detail_locale_key": "spa-note",
+        "subcategory_name_en": "Spa Services",
+        "slug": "services/spa_services"
+    },
+    {
+        "parent_subcategory_locale_key": "steam-shower",
+        "subcategory_name_en": "Steam Shower",
+        "slug": "bathroom/steam_shower"
+    },
+    {
+        "parent_subcategory_locale_key": "stereo",
+        "subcategory_name_en": "Stereo",
+        "slug": "entertainment/sound_system"
+    },
+    {
+        "parent_subcategory_locale_key": "surround-sound-home-theater",
+        "subcategory_name_en": "Surround Sound/Home Theater",
+        "slug": "entertainment/sound_system"
+    },
+    {
+        "parent_subcategory_locale_key": "swimming-pool",
+        "amenity_detail_locale_key": "swimming-pool-access",
+        "subcategory_name_en": "Swimming pool",
+        "slug": "outdoor/pool"
+    },
+    {
+        "parent_subcategory_locale_key": "swimming-pool",
+        "amenity_detail_locale_key": "swimming-pool-details",
+        "subcategory_name_en": "Swimming pool",
+        "slug": "outdoor/pool"
+    },
+    {
+        "parent_subcategory_locale_key": "swimming-pool",
+        "amenity_detail_locale_key": "swimming-pool-heating",
+        "subcategory_name_en": "Swimming pool",
+        "slug": "pool_features/heated_pool"
+    },
+    {
+        "parent_subcategory_locale_key": "swimming-pool",
+        "amenity_detail_locale_key": "swimming-pool-indoor-outdoor",
+        "subcategory_name_en": "Swimming pool",
+        "slug": "outdoor/pool"
+    },
+    {
+        "parent_subcategory_locale_key": "swimming-pool",
+        "amenity_detail_locale_key": "swimming-pool-note",
+        "subcategory_name_en": "Swimming pool",
+        "slug": "outdoor/pool"
+    },
+    {
+        "parent_subcategory_locale_key": "swimming-pool",
+        "amenity_detail_locale_key": "swimming-pool-type",
+        "subcategory_name_en": "Swimming pool",
+        "slug": "outdoor/pool"
+    },
+    {
+        "parent_subcategory_locale_key": "swing",
+        "subcategory_name_en": "Swing"
+    },
+    {
+        "parent_subcategory_locale_key": "telephone",
+        "subcategory_name_en": "Telephone",
+        "slug": "essentials/telephone"
+    },
+    {
+        "parent_subcategory_locale_key": "tennis-court",
+        "subcategory_name_en": "Tennis Court",
+        "slug": "sports_recreation/tennis_court"
+    },
+    {
+        "parent_subcategory_locale_key": "terrace",
+        "subcategory_name_en": "Terrace",
+        "slug": "outdoor/sun_terrace"
+    },
+    {
+        "parent_subcategory_locale_key": "toaster",
+        "subcategory_name_en": "Toaster",
+        "slug": "kitchen/toaster"
+    },
+    {
+        "parent_subcategory_locale_key": "toilet",
+        "subcategory_name_en": "Toilet",
+        "slug": "bathroom/toilet_paper"
+    },
+    {
+        "parent_subcategory_locale_key": "toiletries-provided",
+        "subcategory_name_en": "Toiletries Provided",
+        "slug": "bathroom/toiletries"
+    },
+    {
+        "parent_subcategory_locale_key": "travel-crib",
+        "subcategory_name_en": "Travel Crib",
+        "slug": "family/travel_crib"
+    },
+    {
+        "parent_subcategory_locale_key": "tv",
+        "amenity_detail_locale_key": "tv-note",
+        "subcategory_name_en": "TV",
+        "slug": "entertainment/tv"
+    },
+    {
+        "parent_subcategory_locale_key": "tv",
+        "amenity_detail_locale_key": "tv-type-and-service",
+        "subcategory_name_en": "TV",
+        "slug": "entertainment/tv"
+    },
+    {
+        "parent_subcategory_locale_key": "video-games",
+        "subcategory_name_en": "Video Games",
+        "slug": "entertainment/video_games"
+    },
+    {
+        "parent_subcategory_locale_key": "volleyball-set",
+        "subcategory_name_en": "Volleyball Set",
+        "slug": "sports_recreation/volleyball"
+    },
+    {
+        "parent_subcategory_locale_key": "walk-in-closet",
+        "subcategory_name_en": "Walk-in Closet",
+        "slug": "bedroom/walk_in_closet"
+    },
+    {
+        "parent_subcategory_locale_key": "waterfront",
+        "amenity_detail_locale_key": "waterfront-note",
+        "subcategory_name_en": "Waterfront",
+        "slug": "views_location/waterfront"
+    },
+    {
+        "parent_subcategory_locale_key": "wheelchair-accessibility",
+        "amenity_detail_locale_key": "wheelchair-note",
+        "subcategory_name_en": "Wheelchair Accessibility",
+        "slug": "accessibility/wheelchair_accessible"
+    },
+    {
+        "parent_subcategory_locale_key": "wifi",
+        "amenity_detail_locale_key": "wifi-password",
+        "subcategory_name_en": "Wifi",
+        "slug": "essentials/wifi"
+    },
+    {
+        "parent_subcategory_locale_key": "wifi",
+        "amenity_detail_locale_key": "wifi-username",
+        "subcategory_name_en": "Wifi",
+        "slug": "essentials/wifi"
+    },
+    {
+        "parent_subcategory_locale_key": "wood-burning-stove",
+        "subcategory_name_en": "Wood-Burning Stove"
+    }
+]

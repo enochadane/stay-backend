@@ -1,0 +1,122 @@
+name: Run Tests
+
+on:
+    push:
+        branches: ['master', 'staging', 'dev']
+    pull_request:
+        branches: ['master', 'staging', 'dev']
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+
+        services:
+            # MongoDB service container
+            mongodb:
+                image: mongo:7
+                ports:
+                    - 27017:27017
+                options: >-
+                    --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+            # Redis service container
+            redis:
+                image: redis
+                ports:
+                    - 6379:6379
+                options: >-
+                    --health-cmd "redis-cli ping"
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+            # PostgreSQL service container
+            postgres:
+                image: postgres:15
+                env:
+                    POSTGRES_USER: postgres
+                    POSTGRES_PASSWORD: postgres
+                    POSTGRES_DB: test
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd pg_isready
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+        strategy:
+            matrix:
+                node-version: [22.x]
+
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js ${{ matrix.node-version }}
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: 'yarn'
+
+            - name: Install Dependencies
+              run: yarn install
+
+            - name: Lint
+              run: yarn lint
+
+            - name: Build
+              run: yarn build
+
+            - name: Run Tests
+              run: yarn test --forceExit
+              env:
+                  MONGODB_URI: mongodb://localhost:27017/test-db
+                  REDIS_HOST: localhost
+                  REDIS_PORT: 6379
+                  READ_DB_USER: postgres
+                  READ_DB_PASS: postgres
+                  READ_DB_HOST: localhost
+                  READ_DB_PORT: 5432
+                  READ_DB_NAME: test
+                  WRITE_DB_USER: postgres
+                  WRITE_DB_PASS: postgres
+                  WRITE_DB_HOST: localhost
+                  WRITE_DB_PORT: 5432
+                  WRITE_DB_NAME: test
+                  NODE_ENV: test
+
+            - name: Send Slack Success Notification
+              if: ${{ success() }}
+              uses: slackapi/slack-github-action@v2.0.0
+              with:
+                  method: chat.postMessage
+                  token: ${{ secrets.SLACK_BOT_TOKEN }}
+                  payload: |
+                      channel: stayapp-cicd-notices
+                      text: ":white_check_mark: Tests for ${{github.head_ref || github.ref_name}} successful!"
+                      attachments:
+                        - color: 4CBB17
+                          fields:
+                            - title: ""
+                              short: false
+                              value: "PR: ${{ github.event.pull_request.html_url || github.event.head_commit.url }}\nACTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+            - name: Send Test Failed Notification
+              if: ${{ failure() }}
+              uses: slackapi/slack-github-action@v2.0.0
+              with:
+                  method: chat.postMessage
+                  token: ${{ secrets.SLACK_BOT_TOKEN }}
+                  payload: |
+                      channel: stayapp-cicd-notices
+                      text: ":x: Tests for ${{github.head_ref || github.ref_name}} failed!"
+                      attachments:
+                        - color: EE4B2B
+                          fields:
+                            - title: ""
+                              short: false
+                              value: "PR: ${{ github.event.pull_request.html_url || github.event.head_commit.url }}\nACTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

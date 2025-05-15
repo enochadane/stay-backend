@@ -1,0 +1,162 @@
+{
+	"VALIDATION_ERROR": {
+		"message": "Validation error",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"JOI_VALIDATION_ERROR": {
+		"message": "Joi validation error",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"INVALID_ID": {
+		"message": "Invalid Id",
+		"httpStatusCode": 404,
+		"logLevel": "warn"
+	},
+	"REQUIRED_FIELD": {
+		"message": "Required field",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"INVALID_FIELD": {
+		"message": "Invalid Field",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"INTERNAL_SERVER_ERROR": {
+		"message": "Internal Server Error",
+		"httpStatusCode": 500,
+		"logLevel": "error"
+	},
+	"NOT_FOUND": {
+		"message": "Not found",
+		"httpStatusCode": 404,
+		"logLevel": "warn"
+	},
+	"FORBIDDEN": {
+		"message": "Forbidden",
+		"httpStatusCode": 403,
+		"logLevel": "warn"
+	},
+	"BAD_REQUEST": {
+		"message": "Bad Request",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"MINIMUM_STAY_NOT_MET": {
+		"message": "Minimum stay not met",
+		"httpStatusCode": 412,
+		"logLevel": "warn"
+	},
+	"MAXIMUM_STAY_NOT_MET": {
+		"message": "Maximum stay not met",
+		"httpStatusCode": 412,
+		"logLevel": "warn"
+	},
+	"WEEKLY_BOOKING_REQUIRED": {
+		"message": "Weekly booking required",
+		"httpStatusCode": 412,
+		"logLevel": "warn"
+	},
+	"INVALID_CHECKIN_DATE": {
+		"message": "Invalid checkin date",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"INVALID_CHECKOUT_DATE": {
+		"message": "Invalid checkout date",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"BOOKINGS_DATES_NOT_AVAILABLE": {
+		"message": "Booking dates not available",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"CHECK_IN_NOT_ALLOWED": {
+		"message": "Check in not allowed",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"CHECK_OUT_NOT_ALLOWED": {
+		"message": "Check out not allowed",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"ADVANCE_NOTICE_NOT_MET": {
+		"message": "Advance notice not met",
+		"httpStatusCode": 412,
+		"logLevel": "warn"
+	},
+	"MAX_GUESTS_EXCEEDED": {
+		"message": "Max guests exceeded",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"CHILDREN_NOT_ALLOWED": {
+		"message": "Children not allowed",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"BOOKING_TOO_FAR_IN_FUTURE": {
+		"message": "Booking too far in future",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"EXPIRED_QUOTE": {
+		"message": "Expired quote",
+		"httpStatusCode": 410,
+		"logLevel": "warn"
+	},
+	"BOOKING_NOT_ALLOWED": {
+		"message": "Booking not allowed",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"PRE_CONDITION_FAILED": {
+		"message": "Pre condition failed",
+		"httpStatusCode": 412,
+		"logLevel": "warn"
+	},
+	"CALENDAR_SYNC_ERROR": {
+		"message": "Calendar sync error",
+		"httpStatusCode": 400,
+		"logLevel": "error"
+	},
+	"EMAIL_ALREADY_REGISTERED": {
+		"message": "Email already registered",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"PHONE_ALREADY_SAVED": {
+		"message": "Phone number already saved",
+		"httpStatusCode": 400,
+		"logLevel": "warn"
+	},
+	"NOT_ACCEPTABLE": {
+		"message": "Not acceptable",
+		"httpStatusCode": 406,
+		"logLevel": "warn"
+	},
+	"CALENDAR_ALREADY_EXISTS": {
+		"message": "Calendar already exists",
+		"httpStatusCode": 409,
+		"logLevel": "warn"
+	},
+	"ALREADY_EXISTS": {
+		"message": "Already exists",
+		"httpStatusCode": 409,
+		"logLevel": "warn"
+	},
+	"USER_NOT_ACTIVE": {
+		"message": "User not active",
+		"httpStatusCode": 403,
+		"logLevel": "warn"
+	},
+	"CONFLICT": {
+		"message": "Conflict",
+		"httpStatusCode": 409,
+		"logLevel": "warn"
+	}
+}

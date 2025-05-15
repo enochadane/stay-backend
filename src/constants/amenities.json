@@ -1,0 +1,1886 @@
+[
+    {
+        "key": "family",
+        "name": "Family",
+        "subCategories": [
+            {
+                "key": "high-chair",
+                "name": "High chair",
+                "details": []
+            },
+            {
+                "key": "rocking-chair",
+                "name": "Rocking chair",
+                "details": []
+            },
+            {
+                "key": "crib",
+                "name": "Crib",
+                "details": []
+            },
+            {
+                "key": "baby-gates",
+                "name": "Baby gates",
+                "details": []
+            },
+            {
+                "key": "outdoor-playground",
+                "name": "Outdoor playground",
+                "details": [
+                    {
+                        "key": "outdoor-playground-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "pets-ok",
+                "name": "Pets OK",
+                "details": []
+            },
+            {
+                "key": "travel-crib",
+                "name": "Travel Crib",
+                "details": []
+            }
+        ]
+    },
+    {
+        "key": "outdoor-living",
+        "name": "Outdoor living",
+        "subCategories": [
+            {
+                "key": "patio",
+                "name": "Patio",
+                "details": [
+                    {
+                        "key": "patio-access",
+                        "name": "Is the patio private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "patio-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "patio-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "bbq",
+                "name": "BBQ",
+                "details": [
+                    {
+                        "key": "bbq-access",
+                        "name": "If there is a BBQ, what type of access does the guest have to it?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "bbq-access-public",
+                                "name": "Public",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bbq-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bbq-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "bbq-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "balcony",
+                "name": "Balcony",
+                "details": [
+                    {
+                        "key": "balcony-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "firepit",
+                "name": "Firepit",
+                "details": [
+                    {
+                        "key": "firepit-access",
+                        "name": "If there is a Firepit, what type of access does the guest have to it?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "firepit-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "firepit-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "firepit-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "deck",
+                "name": "Deck",
+                "details": [
+                    {
+                        "key": "deck-access",
+                        "name": "Is the deck private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "deck-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "deck-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "deck-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "backyard",
+                "name": "Backyard",
+                "details": [
+                    {
+                        "key": "backyard-access",
+                        "name": "Is the backyard private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "backyard-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "backyard-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "screened-in-porch",
+                "name": "Screened-in porch",
+                "details": []
+            },
+            {
+                "key": "boat-dock",
+                "name": "Boat Dock",
+                "details": []
+            },
+            {
+                "key": "garden",
+                "name": "Garden",
+                "details": []
+            },
+            {
+                "key": "hiking",
+                "name": "Hiking",
+                "details": []
+            },
+            {
+                "key": "terrace",
+                "name": "Terrace",
+                "details": []
+            },
+            {
+                "key": "swing",
+                "name": "Swing",
+                "details": []
+            }
+        ]
+    },
+    {
+        "key": "recreation-and-health",
+        "name": "Recreation and health",
+        "subCategories": [
+            {
+                "key": "pool-table",
+                "name": "Pool table",
+                "details": [
+                    {
+                        "key": "pool-table-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "ping-pong-table",
+                "name": "Ping-pong table",
+                "details": [
+                    {
+                        "key": "ping-pong-table-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "foosball-table",
+                "name": "Foosball table",
+                "details": [
+                    {
+                        "key": "foosball-table-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "swimming-pool",
+                "name": "Swimming pool",
+                "details": [
+                    {
+                        "key": "swimming-pool-access",
+                        "name": "Is the swimming pool private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "swimming-pool-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "swimming-pool-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "swimming-pool-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    },
+                    {
+                        "key": "swimming-pool-type",
+                        "name": "What is the type of pool?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "swimming-pool-type-inground",
+                                "name": "Inground pool",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "swimming-pool-type-above-ground",
+                                "name": "Above ground pool",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "swimming-pool-type-not-applicable",
+                                "name": "N/A",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "swimming-pool-heating",
+                        "name": "Is the swimming pool heated?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "swimming-pool-heating-heated",
+                                "name": "Heated",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "swimming-pool-heating-unheated",
+                                "name": "Unheated",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "swimming-pool-indoor-outdoor",
+                        "name": "Is the swimming pool indoor or outdoor?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "swimming-pool-indoor-outdoor-indoor",
+                                "name": "Indoor",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "swimming-pool-indoor-outdoor-outdoor",
+                                "name": "Outdoor",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "swimming-pool-details",
+                        "name": "Check what applies",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "swimming-pool-details-fenced-pool",
+                                "name": "Fenced pool",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "board-games",
+                "name": "Board games",
+                "details": [
+                    {
+                        "key": "board-games-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "air-hockey-table",
+                "name": "Air Hockey Table",
+                "details": []
+            },
+            {
+                "key": "fishing",
+                "name": "Fishing",
+                "details": []
+            },
+            {
+                "key": "arcade-on-site",
+                "name": "Arcade -- On Site",
+                "details": []
+            },
+            {
+                "key": "blu-ray-player",
+                "name": "Blu-ray Player",
+                "details": []
+            },
+            {
+                "key": "croquet-set",
+                "name": "Croquet Set",
+                "details": []
+            },
+            {
+                "key": "cycling",
+                "name": "Cycling",
+                "details": []
+            },
+            {
+                "key": "bocce-ball",
+                "name": "Bocce Ball",
+                "details": []
+            },
+            {
+                "key": "book-collection",
+                "name": "Book Collection",
+                "details": []
+            },
+            {
+                "key": "dvd-player",
+                "name": "DVD Player",
+                "details": []
+            },
+            {
+                "key": "dvd-rentals-on-site",
+                "name": "DVD Rentals -- On Site",
+                "details": []
+            },
+            {
+                "key": "mini-golf",
+                "name": "Mini Golf",
+                "details": []
+            },
+            {
+                "key": "mountain-climbing",
+                "name": "Mountain Climbing",
+                "details": []
+            },
+            {
+                "key": "movie-collection",
+                "name": "Movie Collection",
+                "details": []
+            },
+            {
+                "key": "ski-area",
+                "name": "Ski Area",
+                "details": []
+            },
+            {
+                "key": "ski-cross-country",
+                "name": "Ski Cross Country",
+                "details": []
+            },
+            {
+                "key": "resort-activities-on-site",
+                "name": "Resort Activities -- On Site",
+                "details": []
+            },
+            {
+                "key": "ski-rental",
+                "name": "Ski Rental",
+                "details": []
+            },
+            {
+                "key": "ski-shuttle",
+                "name": "Ski Shuttle",
+                "details": []
+            },
+            {
+                "key": "ski-storage",
+                "name": "Ski Storage",
+                "details": []
+            },
+            {
+                "key": "skiing",
+                "name": "Skiing",
+                "details": []
+            },
+            {
+                "key": "tennis-court",
+                "name": "Tennis Court",
+                "details": []
+            },
+            {
+                "key": "video-games",
+                "name": "Video Games",
+                "details": []
+            },
+            {
+                "key": "volleyball-set",
+                "name": "Volleyball Set",
+                "details": []
+            },
+            {
+                "key": "jet-skiing",
+                "name": "Jet Skiing",
+                "details": []
+            },
+            {
+                "key": "karaoke",
+                "name": "Karaoke",
+                "details": []
+            },
+            {
+                "key": "kayaking-nearby",
+                "name": "Kayaking Nearby",
+                "details": []
+            },
+            {
+                "key": "shuffle-board-on-site",
+                "name": "Shuffle Board -- On Site",
+                "details": []
+            },
+            {
+                "key": "badminton-set",
+                "name": "Badminton Set",
+                "details": []
+            },
+            {
+                "key": "basketball",
+                "name": "Basketball",
+                "details": []
+            },
+            {
+                "key": "bicycle-rental",
+                "name": "Bicycle Rental",
+                "details": []
+            },
+            {
+                "key": "restaurant-and-bar-on-site",
+                "name": "Restaurant and Bar -- On Site",
+                "details": []
+            },
+            {
+                "key": "piano",
+                "name": "Piano",
+                "details": []
+            },
+            {
+                "key": "poker-table",
+                "name": "Poker Table",
+                "details": []
+            },
+            {
+                "key": "massage-on-site",
+                "name": "Massage -- On Site",
+                "details": []
+            },
+            {
+                "key": "cd-player",
+                "name": "CD Player",
+                "details": []
+            },
+            {
+                "key": "darts",
+                "name": "Darts",
+                "details": []
+            }
+        ]
+    },
+    {
+        "key": "unique",
+        "name": "Unique",
+        "subCategories": [
+            {
+                "key": "luggage-drop-off",
+                "name": "Luggage drop-off",
+                "details": [
+                    {
+                        "key": "luggage-drop-off-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "accessible-property",
+                "name": "Accessible property",
+                "details": [
+                    {
+                        "key": "accessible-property-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "self-check-in",
+                "name": "Self check-in",
+                "details": []
+            },
+            {
+                "key": "accessible-bathroom",
+                "name": "Accessible Bathroom",
+                "details": []
+            },
+            {
+                "key": "accessible-parking",
+                "name": "Accessible Parking",
+                "details": []
+            },
+            {
+                "key": "airport-shuttle",
+                "name": "Airport Shuttle",
+                "details": []
+            },
+            {
+                "key": "walk-in-closet",
+                "name": "Walk-in Closet",
+                "details": []
+            },
+            {
+                "key": "humidifier",
+                "name": "Humidifier",
+                "details": []
+            },
+            {
+                "key": "general-store-on-site",
+                "name": "General Store -- On Site",
+                "details": []
+            },
+            {
+                "key": "garage",
+                "name": "Garage",
+                "details": []
+            },
+            {
+                "key": "breakfast",
+                "name": "Breakfast",
+                "details": []
+            },
+            {
+                "key": "grocery-store-nearby",
+                "name": "Grocery Store Nearby",
+                "details": []
+            },
+            {
+                "key": "daily-housekeeping",
+                "name": "Daily Housekeeping",
+                "details": []
+            },
+            {
+                "key": "daily-housekeeping-free",
+                "name": "Daily Housekeeping Free",
+                "details": []
+            },
+            {
+                "key": "mini-bar",
+                "name": "Mini-Bar",
+                "details": []
+            },
+            {
+                "key": "non-smoking",
+                "name": "Non Smoking",
+                "details": []
+            },
+            {
+                "key": "telephone",
+                "name": "Telephone",
+                "details": []
+            },
+            {
+                "key": "atm-on-site",
+                "name": "ATM -- On Site",
+                "details": []
+            },
+            {
+                "key": "shuttle-service",
+                "name": "Shuttle Service",
+                "details": []
+            },
+            {
+                "key": "private-entrance",
+                "name": "Private Entrance",
+                "details": []
+            },
+            {
+                "key": "private-yard",
+                "name": "Private Yard",
+                "details": []
+            },
+            {
+                "key": "loft",
+                "name": "Loft",
+                "details": []
+            },
+            {
+                "key": "bidet",
+                "name": "Bidet",
+                "details": []
+            },
+            {
+                "key": "bike-storage",
+                "name": "Bike Storage",
+                "details": []
+            },
+            {
+                "key": "events-allowed",
+                "name": "Events Allowed",
+                "details": []
+            },
+            {
+                "key": "cashless-transactions",
+                "name": "Cashless Transactions",
+                "details": []
+            }
+        ]
+    },
+    {
+        "key": "safety",
+        "name": "Safety",
+        "subCategories": [
+            {
+                "key": "fire-extinguisher",
+                "name": "Fire extinguisher",
+                "details": [
+                    {
+                        "key": "fire-extinguisher-location",
+                        "name": "Where in the property is it located?",
+                        "inputType": "text",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "first-aid-kit",
+                "name": "First aid kit",
+                "details": [
+                    {
+                        "key": "first-aid-kit-location",
+                        "name": "Where in the property is it located?",
+                        "inputType": "text",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    },
+                    {
+                        "key": "first-aid-kit-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "smoke-alarm",
+                "name": "Smoke alarm",
+                "details": []
+            },
+            {
+                "key": "carbon-monoxide-alarm",
+                "name": "Carbon monoxide alarm",
+                "details": []
+            },
+            {
+                "key": "fenced-yard",
+                "name": "Fenced Yard",
+                "details": []
+            },
+            {
+                "key": "safe",
+                "name": "Safe",
+                "details": []
+            },
+            {
+                "key": "safety-protocol",
+                "name": "Safety Protocol",
+                "details": []
+            },
+            {
+                "key": "security-alarm",
+                "name": "Security Alarm",
+                "details": []
+            }
+        ]
+    },
+    {
+        "key": "other",
+        "name": "Other",
+        "subCategories": [
+            {
+                "key": "extra",
+                "name": "Extra",
+                "details": [
+                    {
+                        "key": "extra-access",
+                        "name": "Type of Access",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": true,
+                        "options": [
+                            {
+                                "key": "extra-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "extra-access-public",
+                                "name": "Public",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "extra-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "extra-access-not-applicable",
+                                "name": "N/A",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "extra-free-or-paid",
+                        "name": "Is this Free or Paid?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": true,
+                        "options": [
+                            {
+                                "key": "extra-free-or-paid-free",
+                                "name": "Free",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "extra-free-or-paid-paid",
+                                "name": "Paid",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "extra-free-or-paid-not-applicable",
+                                "name": "N/A",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "extra-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": true,
+                        "options": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "key": "essential",
+        "name": "Essential",
+        "subCategories": [
+            {
+                "key": "parking",
+                "name": "Parking",
+                "details": [
+                    {
+                        "key": "parking-access",
+                        "name": "Is the Parking public or private?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "parking-access-public",
+                                "name": "Public",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "parking-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "parking-free-or-paid",
+                        "name": "Is the Parking free or paid?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "parking-free-or-paid-free",
+                                "name": "Free",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "parking-free-or-paid-paid",
+                                "name": "Paid",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "parking-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    },
+                    {
+                        "key": "parking-details",
+                        "name": "Check what applies",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "parking-details-covered",
+                                "name": "Covered",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "parking-details-off-street",
+                                "name": "Off Street",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "parking-details-rv",
+                                "name": "RV",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "kitchen",
+                "name": "Kitchen",
+                "details": [
+                    {
+                        "key": "kitchen-type",
+                        "name": "Type of Kitchen",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "kitchen-type-full",
+                                "name": "Full",
+                                "description": "Fridge, Stove, Oven, Dishwasher, Sink",
+                                "subDetails": []
+                            },
+                            {
+                                "key": "kitchen-type-partial",
+                                "name": "Partial",
+                                "description": "Fridge, Stove, Oven, Sink",
+                                "subDetails": []
+                            },
+                            {
+                                "key": "kitchen-type-kitchenette",
+                                "name": "Kitchenette",
+                                "description": "Fridge, Sink",
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "kitchen-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "laundry",
+                "name": "Laundry",
+                "details": [
+                    {
+                        "key": "laundry-access",
+                        "name": "Is the Laundry private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "laundry-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "laundry-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "laundry-free-or-paid",
+                        "name": "Is the Laundry for free or paid?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "laundry-free-or-paid-free",
+                                "name": "Free",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "laundry-free-or-paid-paid",
+                                "name": "Paid",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "laundry-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    },
+                    {
+                        "key": "laundry-details",
+                        "name": "Check what applies",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "laundry-details-washer",
+                                "name": "Washer",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "laundry-details-dryer",
+                                "name": "Dryer",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "heating",
+                "name": "Heating",
+                "details": [
+                    {
+                        "key": "heating-type",
+                        "name": "What kind of heating does your property have?",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "heating-type-central",
+                                "name": "Central",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "heating-type-space-heaters",
+                                "name": "Space heaters",
+                                "description": null,
+                                "subDetails": [
+                                    {
+                                        "key": "heating-type-space-heaters-access",
+                                        "name": "Are the Space heaters private or shared?",
+                                        "inputType": "radio",
+                                        "subOptions": [
+                                            {
+                                                "key": "heating-type-space-heaters-access-private",
+                                                "name": "Private",
+                                                "helperText": null
+                                            },
+                                            {
+                                                "key": "heating-type-space-heaters-access-shared",
+                                                "name": "Shared",
+                                                "helperText": null
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "cooling",
+                "name": "Cooling",
+                "details": [
+                    {
+                        "key": "cooling-type",
+                        "name": "What kind of cooling does your property have?",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "cooling-type-window-air-conditioner",
+                                "name": "Window air conditioner",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "cooling-type-central",
+                                "name": "Central cooling",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "cooling-type-ceiling-fan",
+                                "name": "Ceiling fan",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "cooling-type-portable-fans",
+                                "name": "Portable fans",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "wifi",
+                "name": "Wifi",
+                "details": []
+            },
+            {
+                "key": "tv",
+                "name": "TV",
+                "details": [
+                    {
+                        "key": "tv-type-and-service",
+                        "name": "Type of TV and Service",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "tv-type-and-service-smart-tv",
+                                "name": "Smart TV",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "tv-type-and-service-cable",
+                                "name": "Cable",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "tv-type-and-service-streaming-service",
+                                "name": "Streaming Service",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "tv-type-and-service-not-applicable",
+                                "name": "N/A",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "tv-type-and-service-widescreen",
+                                "name": "Widescreen",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "tv-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "bathroom",
+                "name": "Bathroom",
+                "details": [
+                    {
+                        "key": "bathroom-access",
+                        "name": "Is the Bathroom private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "bathroom-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bathroom-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "bathroom-details",
+                        "name": "Check what applies",
+                        "inputType": "checkboxes",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "bathroom-details-standing-shower",
+                                "name": "Standing shower",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bathroom-details-bathtub",
+                                "name": "Bathtub",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bathroom-details-soap",
+                                "name": "Soap",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bathroom-details-shampoo",
+                                "name": "Shampoo",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bathroom-details-conditioner",
+                                "name": "Conditioner",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "bathroom-details-hair-dryer",
+                                "name": "Hair dryer",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "dishes-and-silverware",
+                "name": "Dishes and silverware",
+                "details": [
+                    {
+                        "key": "dishes-and-silverware-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "cooking-basics",
+                "name": "Cooking basics",
+                "details": [
+                    {
+                        "key": "cooking-basics-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "hangers",
+                "name": "Hangers",
+                "details": [
+                    {
+                        "key": "hangers-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "iron",
+                "name": "Iron",
+                "details": [
+                    {
+                        "key": "iron-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "ironing-board",
+                "name": "Ironing board",
+                "details": [
+                    {
+                        "key": "ironing-board-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "linens-and-towels",
+                "name": "Linens and towels",
+                "details": []
+            },
+            {
+                "key": "work-study-space",
+                "name": "Dedicated workspace/home office",
+                "details": []
+            },
+            {
+                "key": "air-conditioning",
+                "name": "Air Conditioning",
+                "details": []
+            },
+            {
+                "key": "freezer",
+                "name": "Freezer",
+                "details": []
+            },
+            {
+                "key": "ice-maker",
+                "name": "Ice Maker",
+                "details": []
+            },
+            {
+                "key": "ice-skating",
+                "name": "Ice Skating",
+                "details": []
+            },
+            {
+                "key": "electric-kettle",
+                "name": "Electric Kettle",
+                "details": []
+            },
+            {
+                "key": "ipod-dock",
+                "name": "iPod Dock",
+                "details": []
+            },
+            {
+                "key": "internet",
+                "name": "Internet",
+                "details": []
+            },
+            {
+                "key": "coffee-maker",
+                "name": "Coffee Maker",
+                "details": []
+            },
+            {
+                "key": "cleaned-and-disinfected",
+                "name": "Cleaned and Disinfected",
+                "details": []
+            },
+            {
+                "key": "stereo",
+                "name": "Stereo",
+                "details": []
+            },
+            {
+                "key": "surround-sound-home-theater",
+                "name": "Surround Sound/Home Theater",
+                "details": []
+            },
+            {
+                "key": "oven",
+                "name": "Oven",
+                "details": []
+            },
+            {
+                "key": "linens-hi-temp-wash",
+                "name": "Linens Hi-Temp Wash",
+                "details": []
+            },
+            {
+                "key": "toaster",
+                "name": "Toaster",
+                "details": []
+            },
+            {
+                "key": "toilet",
+                "name": "Toilet",
+                "details": []
+            },
+            {
+                "key": "toiletries-provided",
+                "name": "Toiletries Provided",
+                "details": []
+            },
+            {
+                "key": "steam-shower",
+                "name": "Steam Shower",
+                "details": []
+            },
+            {
+                "key": "refrigerator",
+                "name": "Refrigerator",
+                "details": []
+            },
+            {
+                "key": "microwave",
+                "name": "Microwave",
+                "details": []
+            },
+            {
+                "key": "blender",
+                "name": "Blender",
+                "details": []
+            },
+            {
+                "key": "desk-chair",
+                "name": "Desk Chair",
+                "details": []
+            },
+            {
+                "key": "dining-area",
+                "name": "Dining Area",
+                "details": []
+            },
+            {
+                "key": "dining-table",
+                "name": "Dining Table",
+                "details": []
+            },
+            {
+                "key": "dishwasher",
+                "name": "Dishwasher",
+                "details": []
+            },
+            {
+                "key": "elevator",
+                "name": "Elevator",
+                "details": []
+            },
+            {
+                "key": "printer",
+                "name": "Printer",
+                "details": []
+            },
+            {
+                "key": "computer",
+                "name": "Computer",
+                "details": []
+            }
+        ]
+    },
+    {
+        "key": "property-highlights",
+        "name": "Property Highlights",
+        "subCategories": [
+            {
+                "key": "waterfront",
+                "name": "Waterfront",
+                "details": [
+                    {
+                        "key": "waterfront-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "beachfront",
+                "name": "Beachfront",
+                "details": [
+                    {
+                        "key": "beachfront-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "lake-view",
+                "name": "Lake view",
+                "details": [
+                    {
+                        "key": "lake-view-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "city-view",
+                "name": "City View",
+                "details": [
+                    {
+                        "key": "city-view-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "beach-view",
+                "name": "Beach View",
+                "details": [
+                    {
+                        "key": "beach-view-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "ski-in-ski-out",
+                "name": "Ski-in/Ski-out",
+                "details": [
+                    {
+                        "key": "ski-in-out-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "pool",
+                "name": "Pool",
+                "details": [
+                    {
+                        "key": "pool-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "sauna",
+                "name": "Sauna",
+                "details": [
+                    {
+                        "key": "sauna-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "wheelchair-accessibility",
+                "name": "Wheelchair Accessibility",
+                "details": [
+                    {
+                        "key": "wheelchair-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "spa-services",
+                "name": "Spa Services",
+                "details": [
+                    {
+                        "key": "spa-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "golf-course",
+                "name": "Golf Course",
+                "details": [
+                    {
+                        "key": "golf-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "boat-rentals",
+                "name": "Boat Rentals",
+                "details": [
+                    {
+                        "key": "boat-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "gym",
+                "name": "Gym",
+                "details": [
+                    {
+                        "key": "gym-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    },
+                    {
+                        "key": "gym-access",
+                        "name": "Is the gym private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "gym-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "gym-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "fireplace",
+                "name": "Fireplace",
+                "details": [
+                    {
+                        "key": "fireplace-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "beach-access",
+                "name": "Beach Access",
+                "details": [
+                    {
+                        "key": "beach-access-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "ev-charger",
+                "name": "EV charger",
+                "details": [
+                    {
+                        "key": "ev-charger-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "hot-tub",
+                "name": "Hot tub",
+                "details": [
+                    {
+                        "key": "hot-tub-access",
+                        "name": "Is the hot tub private or shared?",
+                        "inputType": "radio",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": [
+                            {
+                                "key": "hot-tub-access-private",
+                                "name": "Private",
+                                "description": null,
+                                "subDetails": []
+                            },
+                            {
+                                "key": "hot-tub-access-shared",
+                                "name": "Shared",
+                                "description": null,
+                                "subDetails": []
+                            }
+                        ]
+                    },
+                    {
+                        "key": "hot-tub-note",
+                        "name": "Add a note",
+                        "inputType": "text-note",
+                        "isSecret": false,
+                        "isForCustom": false,
+                        "options": []
+                    }
+                ]
+            },
+            {
+                "key": "oceanfront",
+                "name": "Oceanfront",
+                "details": []
+            },
+            {
+                "key": "jacuzzi-tub",
+                "name": "Jacuzzi Tub",
+                "details": []
+            },
+            {
+                "key": "wood-burning-stove",
+                "name": "Wood-Burning Stove",
+                "details": []
+            },
+            {
+                "key": "solarium",
+                "name": "Solarium",
+                "details": []
+            },
+            {
+                "key": "sailing",
+                "name": "Sailing",
+                "details": []
+            },
+            {
+                "key": "chef",
+                "name": "Chef",
+                "details": []
+            }
+        ]
+    }
+]
