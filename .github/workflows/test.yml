@@ -71,8 +71,26 @@ jobs:
             - name: Build
               run: yarn build
 
-            - name: Run Tests
+            - name: Run Unit Tests
               run: yarn test --forceExit
+              env:
+                  MONGODB_URI: mongodb://localhost:27017/test-db
+                  REDIS_HOST: localhost
+                  REDIS_PORT: 6379
+                  READ_DB_USER: postgres
+                  READ_DB_PASS: postgres
+                  READ_DB_HOST: localhost
+                  READ_DB_PORT: 5432
+                  READ_DB_NAME: test
+                  WRITE_DB_USER: postgres
+                  WRITE_DB_PASS: postgres
+                  WRITE_DB_HOST: localhost
+                  WRITE_DB_PORT: 5432
+                  WRITE_DB_NAME: test
+                  NODE_ENV: test
+
+            - name: Run E2E Tests
+              run: yarn jest --config ./jest-e2e.config.js --forceExit
               env:
                   MONGODB_URI: mongodb://localhost:27017/test-db
                   REDIS_HOST: localhost

@@ -97,3 +97,18 @@ export class License extends Base {
 }
 
 export const LicenseSchema = BaseSchemaFactory.createForClass(License);
+
+// Add indexes for faster join performance with Listing
+LicenseSchema.index({ listing: 1 }, { name: 'listing_index' });
+LicenseSchema.index({ listing: 1, status: 1 }, { name: 'listing_status_index' });
+LicenseSchema.index({ status: 1 }, { name: 'status_index' });
+LicenseSchema.index({ currentSubscriptionType: 1 }, { name: 'subscription_type_index' });
+LicenseSchema.index({ currentSubscriptionId: 1 }, { name: 'subscription_id_index' });
+LicenseSchema.index(
+	{
+		listing: 1,
+		status: 1,
+		currentSubscriptionType: 1,
+	},
+	{ name: 'listing_lookup_compound_index' },
+);

@@ -85,8 +85,8 @@ export class BookingService extends BaseService<Booking> {
 	 * @throws BusinessError if required fields are missing or if listing is not bookable.
 	 */
 	async createBooking(dto: CreateBookingDto) {
-		if (!dto.v3AccountId && !dto.guest && !dto.user) {
-			throw new BusinessError('REQUIRED_FIELD', 'v3AccountId, guest or user is required');
+		if (!dto.accountId) {
+			throw new BusinessError('REQUIRED_FIELD', 'accountId');
 		}
 
 		const quote = await this.quoteService.findById(dto.quoteId);
@@ -101,43 +101,32 @@ export class BookingService extends BaseService<Booking> {
 			throw new BusinessError('NOT_FOUND', 'Listing not bookable.', { listingId: quote.listing });
 		}
 
-		// let v3Account: any, guest: Guest, user: User;
+		let user: User;
 		const isInstantBooking =
 			listing.provider === 'redawning' ||
 			listing.provider === 'hostaway' ||
 			listing.bookingType === ListingBookingType.Direct;
-		// if (dto.user) {
-		// 	user = await this.userService.findById(dto.user);
+		if (dto.accountId) {
+			user = await this.userService.findById(dto.accountId);
 
-		// 	if (!user) {
-		// 		throw new BusinessError('NOT_FOUND', 'user not found', { user: dto.user });
-		// 	}
-		// 	// isInstantBooking = this.canInstantBooking(listing, user.tier);
-		// } else if (dto.v3AccountId) {
-		// 	v3Account = await this.v3AccountService.findAccountByAccountId(dto.v3AccountId);
+			if (!user) {
+				throw new BusinessError('NOT_FOUND', 'user not found', { user: dto.accountId });
+			}
+			// } else {
+			// 	guest = await this.guestService.findById(dto.guest);
 
-		// 	if (!v3Account) {
-		// 		throw new BusinessError('NOT_FOUND', 'v3Account not found', { v3AccountId: dto.v3AccountId });
-		// 	}
-		// 	const accountTier = await this.v3AccountService.findTierByAccountId(dto.v3AccountId);
-
-		// 	isInstantBooking = this.canInstantBooking(listing, accountTier);
-		// } else {
-		// 	guest = await this.guestService.findById(dto.guest);
-
-		// 	if (!guest) {
-		// 		throw new BusinessError('NOT_FOUND', 'guest not found', { guest: dto.guest });
-		// 	}
-		// 	isInstantBooking = this.canInstantBooking(listing, 0);
-		// }
+			// 	if (!guest) {
+			// 		throw new BusinessError('NOT_FOUND', 'guest not found', { guest: dto.guest });
+			// 	}
+			// 	isInstantBooking = this.canInstantBooking(listing, 0);
+		}
 
 		const booking = await this.create({
 			listing: quote.listing,
 			quote: quote.id,
 			status: BookingStatus.INIT,
-			v3AccountId: dto.v3AccountId,
-			user: dto.user ? new mongoose.Types.ObjectId(dto.user) : null,
-			guest: dto.guest ? new mongoose.Types.ObjectId(dto.guest) : null,
+			user: dto.accountId ? new mongoose.Types.ObjectId(dto.accountId) : null,
+			// guest: dto.guest ? new mongoose.Types.ObjectId(dto.guest) : null,
 			adults: quote.adults,
 			children: quote.children,
 			infants: quote.infants,
@@ -163,9 +152,8 @@ export class BookingService extends BaseService<Booking> {
 			autoCapture: isInstantBooking,
 			bookingId: booking.id,
 			currency: quote.currencyCode,
-			v3AccountId: dto.v3AccountId,
-			user: dto.user,
-			guest: dto.guest,
+			user: dto.accountId,
+			// guest: dto.guest,
 			klarna: dto.klarna,
 			referralId: dto.referralId,
 		});
@@ -188,8 +176,6 @@ export class BookingService extends BaseService<Booking> {
 				},
 			},
 		);
-
-		// await this.bookingEmailService.sendBookingCreatedEmails(booking);
 
 		(booking as any).clientSecret = paymentIntent.client_secret;
 		delete booking.listingSnapshot;

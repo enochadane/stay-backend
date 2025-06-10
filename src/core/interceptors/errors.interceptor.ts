@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import * as Sentry from '@sentry/core';
 
 /**
  * Interceptor for handling errors and exceptions within the application.
@@ -64,6 +65,7 @@ export class ErrorsInterceptor implements NestInterceptor {
 
 					this.logger.error(error);
 
+					Sentry.captureException(error);
 					return new InternalServerErrorException(error.message || error);
 				}),
 			),

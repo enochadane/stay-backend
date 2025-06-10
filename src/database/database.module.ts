@@ -28,10 +28,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 			imports: [ConfigModule],
 			inject: [ConfigService],
 			useFactory: (config: ConfigService) => {
+				const dbHost = config.get<string>('READ_DB_HOST');
 				return {
 					name: 'Inventory',
 					type: 'postgres',
-					host: config.get<string>('READ_DB_HOST'),
+					host: dbHost,
 					port: config.get<number>('READ_DB_PORT'),
 					username: config.get<string>('READ_DB_USER'),
 					password: config.get<string>('READ_DB_PASS'),
@@ -40,7 +41,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 					synchronize: false,
 					// SSL disabled for local development
 					ssl:
-						process.env.ENVIRONMENT === 'local'
+						dbHost === 'localhost'
 							? false
 							: {
 									rejectUnauthorized: false,
@@ -53,10 +54,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 			imports: [ConfigModule],
 			inject: [ConfigService],
 			useFactory: (config: ConfigService) => {
+				const dbHost = config.get<string>('READ_DB_HOST');
 				return {
 					name: 'Account',
 					type: 'postgres',
-					host: config.get<string>('READ_DB_HOST'),
+					host: dbHost,
 					port: config.get<number>('READ_DB_PORT'),
 					username: config.get<string>('READ_DB_USER'),
 					password: config.get<string>('READ_DB_PASS'),
@@ -65,7 +67,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 					synchronize: false,
 					// SSL disabled for local development
 					ssl:
-						process.env.ENVIRONMENT === 'local'
+						dbHost === 'localhost'
 							? false
 							: {
 									rejectUnauthorized: false,
@@ -78,10 +80,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 			imports: [ConfigModule],
 			inject: [ConfigService],
 			useFactory: (config: ConfigService) => {
+				const dbHost = config.get<string>('READ_DB_HOST');
 				return {
 					name: 'Reservation',
 					type: 'postgres',
-					host: config.get<string>('READ_DB_HOST'),
+					host: dbHost,
 					port: config.get<number>('READ_DB_PORT'),
 					username: config.get<string>('READ_DB_USER'),
 					password: config.get<string>('READ_DB_PASS'),
@@ -90,7 +93,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 					synchronize: false,
 					// SSL disabled for local development
 					ssl:
-						process.env.ENVIRONMENT === 'local'
+						dbHost === 'localhost'
 							? false
 							: {
 									rejectUnauthorized: false,

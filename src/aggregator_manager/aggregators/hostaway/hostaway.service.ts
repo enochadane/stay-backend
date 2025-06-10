@@ -17,6 +17,13 @@ import { StayappQuoteService } from '@/quote/stayapp-quote.service';
 import { Guest } from '@/guest/guest.schema';
 import { User } from '@/user/user.schema';
 import { GuestService } from '@/guest/guest.service';
+import {
+	ValidatePartnerCredentialsDto,
+	ValidatePartnerCredentialsResponse,
+	GetAvailableListingsDto,
+	GetAvailableListingsResponse,
+	AvailableListing,
+} from '../../partner/dto/validate-partner.dto';
 
 const STAY_PROVIDER_ID = 'stayapp';
 
@@ -62,7 +69,8 @@ export class HostawayService extends AggregatorService {
 	 * @returns Formatted log prefix string
 	 */
 	private getLogPrefix(partnerName: string, externalId?: string): string {
-		return externalId ? `[Hostaway][${partnerName}][${externalId}]` : `[Hostaway][${partnerName}]`;
+		const name = partnerName || 'temporary';
+		return externalId ? `[Hostaway][${name}][${externalId}]` : `[Hostaway][${name}]`;
 	}
 
 	/**
@@ -75,8 +83,8 @@ export class HostawayService extends AggregatorService {
 	private getLogContext(partner: Partner, externalId?: string, operation?: string): Record<string, any> {
 		return {
 			aggregator: 'hostaway',
-			partner_id: partner.id.toString(),
-			partner_name: partner.name,
+			partner_id: partner.id?.toString() || 'temporary',
+			partner_name: partner.name || null,
 			account_id: partner.accountId,
 			external_id: externalId || null,
 			operation: operation || null,
@@ -231,6 +239,11 @@ export class HostawayService extends AggregatorService {
 			this.logMessage('error', 'Account ID is required but missing', context);
 			throw new BusinessError('BAD_REQUEST', `accountId is required`);
 		}
+
+		this.logMessage('debug', 'Getting access token from Hostaway API, token is', context, {
+			accountId: partner.accountId,
+			apiKey: secrets?.apiKey,
+		});
 
 		try {
 			this.logMessage('debug', 'Requesting new access token from Hostaway API', context);
@@ -430,6 +443,7 @@ export class HostawayService extends AggregatorService {
 								headers: await this.getAuthHeaders(partner),
 							}),
 						);
+
 						if (singleListingResponse && singleListingResponse.result) {
 							singleListingResponse.result.id = String(singleListingResponse.result.id);
 							return singleListingResponse.result as HostawayListing;
@@ -743,6 +757,406 @@ export class HostawayService extends AggregatorService {
 			this.logMessage('error', `Failed to cancel reservation: ${error.message}`, context);
 			this.logErrorDetails(error, context);
 			throw error;
+		}
+	}
+
+	/**
+	 * Validates partner credentials and checks account status
+	 * @param dto Validation request data
+	 * @returns Promise resolving to validation result
+	 */
+	async validateCredentials(dto: ValidatePartnerCredentialsDto): Promise<ValidatePartnerCredentialsResponse> {
+		const context = { aggregator: 'hostaway', account_id: dto.accountId, operation: 'validateCredentials' };
+		this.logMessage('debug', 'Starting credential validation', context);
+
+		try {
+			// Check if we have an existing partner or need to create a temporary one
+			let partner: Partner;
+
+			if (dto.useStoredCredentials && dto.partnerId) {
+				// Use existing partner from our in-memory store
+				partner = this.partnersById.get(dto.partnerId);
+				if (!partner) {
+					return {
+						isValid: false,
+						accountExists: false,
+						hasListings: false,
+						error: 'Partner not found in memory',
+					};
+				}
+			} else {
+				// Create a temporary partner object for authentication
+				partner = new Partner({
+					accountId: dto.accountId,
+					memory: {
+						secrets: {
+							apiKey: dto.password, // Hostaway uses password field for API key
+						},
+					},
+				});
+			}
+
+			// Test authentication by getting an access token
+			let accessToken: string;
+			try {
+				accessToken = await this.getAccessToken(partner);
+				this.logMessage('debug', 'Successfully obtained access token', context);
+			} catch (authError) {
+				// Handle Hostaway authentication errors specifically
+				if (authError.response) {
+					const status = authError.response.status;
+					const responseData = authError.response.data;
+
+					this.logMessage('error', `Hostaway API error: ${status}`, context, {
+						status,
+						response_data: responseData,
+						error_message: authError.message,
+					});
+
+					// Hostaway typically returns 400 for invalid credentials
+					if (status === 400 || status === 401 || status === 403) {
+						const errorText =
+							typeof responseData === 'object'
+								? responseData.error_description || responseData.error || JSON.stringify(responseData)
+								: String(responseData);
+
+						if (
+							errorText.toLowerCase().includes('invalid') ||
+							errorText.toLowerCase().includes('unauthorized') ||
+							errorText.toLowerCase().includes('denied') ||
+							errorText.toLowerCase().includes('client')
+						) {
+							return {
+								isValid: false,
+								accountExists: false,
+								hasListings: false,
+								error: 'Invalid API key or account ID',
+							};
+						}
+					}
+				}
+
+				// If no response object, it might be a network error
+				if (!authError.response) {
+					this.logMessage('error', `Network or request error: ${authError.message}`, context, {
+						error_code: authError.code,
+						error_message: authError.message,
+					});
+
+					return {
+						isValid: false,
+						accountExists: false,
+						hasListings: false,
+						error: 'Unable to connect to Hostaway. Please check credentials and try again.',
+					};
+				}
+
+				// Re-throw if it's not an authentication error
+				throw authError;
+			}
+
+			// Test fetching listings to ensure we have access
+			let listingsResponse: any;
+			try {
+				listingsResponse = await parseResponse(
+					this.axios.get('/listings', {
+						headers: { Authorization: `Bearer ${accessToken}` },
+						params: {
+							limit: 1, // Just get 1 listing to test access
+							provider: STAY_PROVIDER_ID,
+						},
+					}),
+				);
+			} catch (listingError) {
+				// Handle listing access errors
+				if (listingError.response?.status === 401 || listingError.response?.status === 403) {
+					return {
+						isValid: false,
+						accountExists: true,
+						hasListings: false,
+						error: 'Invalid credentials or insufficient permissions',
+					};
+				}
+				throw listingError;
+			}
+
+			const listingCount = listingsResponse?.count || 0;
+			const hasListings = listingCount > 0;
+
+			this.logMessage('debug', 'Credential validation completed successfully', context, {
+				listing_count: listingCount,
+				has_listings: hasListings,
+			});
+
+			return {
+				isValid: true,
+				accountExists: true,
+				hasListings,
+				listingCount,
+			};
+		} catch (error) {
+			this.logMessage('error', `Credential validation failed: ${error.message}`, context, {
+				error_name: error.name,
+				error_stack: error.stack,
+			});
+
+			// Determine the type of error
+			if (error.response?.status === 401 || error.response?.status === 403) {
+				return {
+					isValid: false,
+					accountExists: false,
+					hasListings: false,
+					error: 'Invalid API key or account ID',
+				};
+			}
+
+			return {
+				isValid: false,
+				accountExists: false,
+				hasListings: false,
+				error: error.message || 'Validation failed',
+			};
+		}
+	}
+
+	/**
+	 * Fetches available listings for partner selection
+	 * @param dto Request data with credentials
+	 * @returns Promise resolving to available listings
+	 */
+	async getAvailableListings(dto: GetAvailableListingsDto): Promise<GetAvailableListingsResponse> {
+		const context = { aggregator: 'hostaway', account_id: dto.accountId, operation: 'getAvailableListings' };
+		this.logMessage('debug', 'Fetching available listings for selection', context);
+
+		try {
+			// Check if we have an existing partner or need to create a temporary one
+			let partner: Partner;
+
+			if (dto.useStoredCredentials && dto.partnerId) {
+				// Use existing partner from our in-memory store
+				partner = this.partnersById.get(dto.partnerId);
+				if (!partner) {
+					return {
+						success: false,
+						listings: [],
+						total: 0,
+						error: 'Partner not found in memory',
+					};
+				}
+			} else {
+				// Create a temporary partner object for authentication
+				partner = new Partner({
+					accountId: dto.accountId,
+					memory: {
+						secrets: {
+							apiKey: dto.password, // Hostaway uses password field for API key
+						},
+					},
+				});
+			}
+
+			// Get access token
+			let accessToken: string;
+			try {
+				accessToken = await this.getAccessToken(partner);
+			} catch (authError) {
+				// Handle authentication errors specifically
+				if (authError.response) {
+					const status = authError.response.status;
+					this.logMessage('error', `Hostaway API error while getting access token: ${status}`, context, {
+						status,
+						error_message: authError.message,
+					});
+
+					if (status === 400 || status === 401 || status === 403) {
+						throw new Error('Invalid API key or account ID');
+					}
+				}
+				throw new Error('Failed to authenticate with Hostaway');
+			}
+
+			// Fetch listings with basic information
+			let listingsResponse: any;
+			try {
+				listingsResponse = await parseResponse(
+					this.axios.get('/listings', {
+						headers: { Authorization: `Bearer ${accessToken}` },
+						params: {
+							limit: 100, // Get up to 100 listings for selection
+							provider: STAY_PROVIDER_ID,
+						},
+					}),
+				);
+			} catch (listingError) {
+				// Handle listing access errors
+				if (listingError.response?.status === 401 || listingError.response?.status === 403) {
+					throw new Error('Invalid credentials or insufficient permissions');
+				}
+				throw new Error('Failed to fetch available listings');
+			}
+
+			const hostawayListings = listingsResponse?.result || [];
+			this.logMessage('debug', `Found ${hostawayListings.length} listings, fetching detailed info`, context);
+
+			// Log the raw basic listings response for debugging
+			this.logRawResponse('debug', 'basic listings response', listingsResponse, context);
+
+			// Fetch detailed information for each listing
+			const availableListings: AvailableListing[] = [];
+
+			for (const basicListing of hostawayListings) {
+				const listingContext = this.getLogContext(partner, String(basicListing.id), 'fetchingListingDetails');
+
+				try {
+					// Fetch detailed listing data with includeResources=1 to get all info
+					const detailedResponse = await parseResponse(
+						this.axios.get(`/listings/${basicListing.id}?includeResources=1`, {
+							headers: { Authorization: `Bearer ${accessToken}` },
+							params: {
+								provider: STAY_PROVIDER_ID,
+							},
+						}),
+					);
+
+					// Log the raw detailed response for debugging
+					this.logRawResponse(
+						'debug',
+						`detailed listing ${basicListing.id}`,
+						detailedResponse,
+						listingContext,
+					);
+
+					const listing = detailedResponse?.result || basicListing;
+
+					// Log the extracted listing data for debugging
+					this.logRawResponse('debug', `extracted listing ${basicListing.id}`, listing, listingContext);
+
+					// Extract basic information
+					const title = listing.name || `Listing ${listing.id}`;
+					// Note: Hostaway API doesn't return isActive in detailed response
+					// If listing appears in API results, assume it's active
+					const active = listing.isActive === true || listing.isActive === 'true' || true;
+
+					// Build address from Hostaway listing structure
+					const addressComponents = [listing.street, listing.city, listing.state, listing.country].filter(
+						Boolean,
+					);
+					const fullAddress =
+						addressComponents.length > 0
+							? addressComponents.join(', ')
+							: listing.address || 'Address not available';
+
+					// Extract room counts and guest capacity using correct Hostaway field names
+					const bedrooms = listing.bedroomsNumber || 0;
+					const bathrooms = listing.bathroomsNumber || 0;
+					const maxGuests = listing.personCapacity || 0;
+
+					// Extract property type (need to look up by propertyTypeId if needed)
+					const propertyType = listing.roomType || 'Property';
+
+					// Get thumbnail image from listingImages array or thumbnailUrl
+					let thumbnail: string | undefined;
+					if (listing.listingImages && listing.listingImages.length > 0) {
+						const firstImage = listing.listingImages[0];
+						thumbnail = firstImage.url;
+					} else if (listing.thumbnailUrl) {
+						thumbnail = listing.thumbnailUrl;
+					} else if (listing.picture) {
+						thumbnail = listing.picture.large || listing.picture.medium || listing.picture.small;
+					}
+
+					const enhancedListing: AvailableListing = {
+						externalId: String(listing.id),
+						title: title,
+						active: active,
+						lastUpdated: listing.lastUpdated || listing.dateCreated,
+						address: fullAddress,
+						location: {
+							city: listing.city || undefined,
+							region: listing.state || undefined,
+							country: listing.country || undefined,
+						},
+						status: active ? 'published' : 'unpublished',
+						propertyType: propertyType,
+						roomType: 'Entire place', // Hostaway typically uses entire properties
+						thumbnail: thumbnail,
+						bedrooms: bedrooms,
+						bathrooms: bathrooms,
+						maxGuests: maxGuests,
+					};
+
+					availableListings.push(enhancedListing);
+
+					this.logMessage('debug', 'Successfully processed listing details', listingContext, {
+						title: title,
+						address: fullAddress,
+						bedrooms: bedrooms,
+						bathrooms: bathrooms,
+						maxGuests: maxGuests,
+						hasImage: !!thumbnail,
+					});
+				} catch (error) {
+					this.logMessage(
+						'warn',
+						`Failed to fetch details for listing ${basicListing.id}: ${error.message}`,
+						listingContext,
+					);
+
+					// Fall back to basic info if detailed fetch fails
+					const fallbackListing: AvailableListing = {
+						externalId: String(basicListing.id),
+						title: basicListing.name || `Listing ${basicListing.id}`,
+						active: basicListing.isActive === true || basicListing.isActive === 'true',
+						lastUpdated: basicListing.lastUpdated || basicListing.dateCreated,
+						address: 'Details unavailable',
+						location: {
+							city: undefined,
+							region: undefined,
+							country: undefined,
+						},
+						status:
+							basicListing.isActive === true || basicListing.isActive === 'true'
+								? 'published'
+								: 'unpublished',
+						propertyType: 'Property',
+						roomType: 'Entire place',
+						thumbnail: undefined,
+						bedrooms: undefined,
+						bathrooms: undefined,
+						maxGuests: undefined,
+					};
+
+					availableListings.push(fallbackListing);
+				}
+			}
+
+			this.logMessage(
+				'debug',
+				`Successfully processed ${availableListings.length} listings with details`,
+				context,
+				{
+					listing_count: availableListings.length,
+					active_listings: availableListings.filter((l) => l.active).length,
+				},
+			);
+
+			return {
+				success: true,
+				listings: availableListings,
+				total: availableListings.length,
+			};
+		} catch (error) {
+			this.logMessage('error', `Error fetching available listings: ${error.message}`, context, {
+				error_name: error.name,
+				error_stack: error.stack,
+			});
+
+			return {
+				success: false,
+				listings: [],
+				total: 0,
+				error: error.message || 'Failed to fetch listings',
+			};
 		}
 	}
 

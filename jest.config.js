@@ -3,7 +3,7 @@ module.exports = {
 	rootDir: '.',
 	testRegex: '.*\\.spec\\.ts$',
 	transform: {
-		'^.+\\.(t|j)s$': 'ts-jest',
+		'^.+\\.(t|j)s$': ['ts-jest', { isolatedModules: true, allowJs: true }],
 	},
 	collectCoverageFrom: ['**/*.(t|j)s'],
 	coverageDirectory: './coverage',
@@ -14,11 +14,6 @@ module.exports = {
 		'@/(.*)': '<rootDir>/src/$1',
 	},
 	modulePaths: ['<rootDir>'],
-	transformIgnorePatterns: ['node_modules/(?!serialize-error|@loglayer|dayjs)'],
-	globals: {
-		'ts-jest': {
-			isolatedModules: true,
-			allowJs: true,
-		},
-	},
+	modulePathIgnorePatterns: ['/dist/'],
+	transformIgnorePatterns: ['/node_modules/(?!serialize-error|@loglayer).+'],
 };

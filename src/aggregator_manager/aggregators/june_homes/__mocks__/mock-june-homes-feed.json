@@ -1,0 +1,473 @@
+[
+	{
+		"id": 242,
+		"name": "#337",
+		"url": "https://junehomes.com/residences/washington-dc/columbia-heights/337-columbia-heights?utm_source=coliving&utm_medium=feed&utm_city=was&utm_home=337",
+		"property_type": "Apartment",
+		"property_size": 1470,
+		"property_size_unit": "sqft",
+		"parking": "",
+		"bedrooms": 5,
+		"bathrooms": 2.0,
+		"residents": 5,
+		"descriptions": {
+			"property": "\r\n\r\nThis apartment is available on a 12 month lease or a flexible short term (31 to 364 days) lease. You pick your custom start and end date. Monthly rent rate is determined by furnishing preference, move-in date and move-out date.\r\n\r\nAmenities of this home:   Dishwasher,    Furnished Common Areas,    Wi-Fi - Paid separately (High-Speed),    Outdoor space,    Guarantors Allowed,       Decorative fireplace,    32-inch Flat-Screen TV,    Dine in kitchen,    Central AC (Common space),    Laundry in home (free),       Hardwood Flooring,    Microwave,    Oven,    Refrigerator,   also, this unit is conveniently located, several local parks, restaurants and bars are just minutes away.\r\n\r\nWelcome to the easiest rental experience of your life. Rent furnished or unfurnished apartments on a 12 month lease or a flexible short term (31 to 364 days). As a resident, you’ll have access to 24/7 support and monthly cleanings of the home’s shared spaces.",
+			"neighborhood": "Step into your vibrant new neighborhood and experience a diverse and eclectic array of stores, bars, restaurants, and one of the best panoramic views of DC. All on your doorstep, for the days you actually want to leave the comfort of your home, that is."
+		},
+		"location": {
+			"address": "1227 Harvard Street Northwest",
+			"zip": "20009",
+			"neighborhood": "Columbia Heights",
+			"city": "Washington DC",
+			"state": "District of Columbia",
+			"country": "United States",
+			"lat": 38.92696,
+			"lng": -77.02921
+		},
+		"amenities": [
+			{ "name": "Air conditioning" },
+			{ "name": "Kitchen" },
+			{ "name": "TV" },
+			{ "name": "Washer" },
+			{ "name": "Heating" },
+			{ "name": "Dryer" },
+			{ "name": "No smoking inside" },
+			{ "name": "Fast WiFi" },
+			{ "name": "Dishwasher" }
+		],
+		"room_types": [
+			{
+				"id": "r-was-1227harvardnw#b-B-B",
+				"name": "#337 Room B",
+				"room_type": "private",
+				"room_size": 87,
+				"room_size_unit": "sqft",
+				"max_occupancy": 1,
+				"bathroom_type": "shared",
+				"rooms": {
+					"id": 851,
+					"name": "Full Bedroom B",
+					"description": "This clean, shiny and charming room is available in Columbia Heights, Washington DC."
+				},
+				"prices": {
+					"base_price": 1350,
+					"price_dec": 1625,
+					"price_nov": 1650,
+					"price_oct": 1625,
+					"price_sep": 1575,
+					"price_aug": 1600,
+					"price_jul": 1650,
+					"price_jun": 1650,
+					"price_may": 1625,
+					"price_apr": 1600,
+					"price_mar": 1525,
+					"price_feb": 1450,
+					"price_jan": 1450
+				},
+				"amenities": [
+					{ "name": "Quiet after 10pm" },
+					{ "name": "No self-hosted parties" },
+					{ "name": "No smoking inside" },
+					{ "name": "Air conditioning" },
+					{ "name": "Closet/drawers" }
+				],
+				"available_at": "2025-07-31",
+				"photos": [
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/41109/0c3e927093dc579c2eef886609d50a67.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40960/eb1d43485540e9089b9a1ae1bd6d89ac.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40961/6e44cdbb6a29272c6fe551d001839ff1.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55235/8d843d783aabe1dc797dd6e01d052923.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55236/50e0f08ba927fec73e1b6d239685b1e9.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55237/38086804f8198cdbefbaba6a44af9d35.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55238/982b6fd553651190a6193dad05ca0be6.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55239/2df117d9e246a8fb5e0324003a2d0a4b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55240/f86ce98978e64517349ef6197e9a4ac5.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55241/1652f81e681769c27765662563e4bffa.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55242/e0f482f3d77890306155fc5e3e1659bc.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55243/a3822a00915dac8e6f2e783904478e9b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55244/59d4814d2cf71dab6b4b21ea30eed3fb.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residences/242/6IWGTTOZS3S50ST.jpg_photo_jpg.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/56203/02e0f9483fdb21ac2103fe490d824934.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residencefacadephoto/EG545RLJLB8259W.jpg_photo_jpg.jpg"
+					}
+				],
+				"application_url": "https://junehomes.com/residences/washington-dc/columbia-heights/337-columbia-heights/851"
+			},
+			{
+				"id": "r-was-1227harvardnw#b-B-C",
+				"name": "#337 Room C",
+				"room_type": "private",
+				"room_size": 159,
+				"room_size_unit": "sqft",
+				"max_occupancy": 1,
+				"bathroom_type": "shared",
+				"rooms": {
+					"id": 852,
+					"name": "Queen Bedroom C",
+					"description": "Immerse yourself in Columbia Heights, with a room in a spacious 5-bedroom apartment. You'll share the space with four roommates, providing a harmonious blend of social and private living. The room is available unfurnished, allowing you to personalize it, or furnished for an additional fee, for immediate comfort. Shared areas are ready for communal use. With proximity to local amenities and parks, the apartment balances tranquil suburban living with city dynamism."
+				},
+				"prices": {
+					"base_price": 1550,
+					"price_dec": 1775,
+					"price_nov": 1825,
+					"price_oct": 1775,
+					"price_sep": 1725,
+					"price_aug": 1775,
+					"price_jul": 1825,
+					"price_jun": 1800,
+					"price_may": 1775,
+					"price_apr": 1750,
+					"price_mar": 1675,
+					"price_feb": 1600,
+					"price_jan": 1600
+				},
+				"amenities": [
+					{ "name": "Quiet after 10pm" },
+					{ "name": "No self-hosted parties" },
+					{ "name": "No smoking inside" },
+					{ "name": "Air conditioning" },
+					{ "name": "Closet/drawers" }
+				],
+				"available_at": "2025-07-04",
+				"photos": [
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/41110/e3c5a191d01dd73ac9e4abbc1750e134.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40962/e285ef744ce428abd7d2a74aa256835f.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40963/1565f902e87c35d41aa0dd461b995ac5.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55235/8d843d783aabe1dc797dd6e01d052923.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55236/50e0f08ba927fec73e1b6d239685b1e9.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55237/38086804f8198cdbefbaba6a44af9d35.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55238/982b6fd553651190a6193dad05ca0be6.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55239/2df117d9e246a8fb5e0324003a2d0a4b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55240/f86ce98978e64517349ef6197e9a4ac5.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55241/1652f81e681769c27765662563e4bffa.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55242/e0f482f3d77890306155fc5e3e1659bc.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55243/a3822a00915dac8e6f2e783904478e9b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55244/59d4814d2cf71dab6b4b21ea30eed3fb.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residences/242/6IWGTTOZS3S50ST.jpg_photo_jpg.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/56203/02e0f9483fdb21ac2103fe490d824934.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residencefacadephoto/EG545RLJLB8259W.jpg_photo_jpg.jpg"
+					}
+				],
+				"application_url": "https://junehomes.com/residences/washington-dc/columbia-heights/337-columbia-heights/852"
+			},
+			{
+				"id": "r-was-1227harvardnw#b-B-D",
+				"name": "#337 Room D",
+				"room_type": "private",
+				"room_size": 140,
+				"room_size_unit": "sqft",
+				"max_occupancy": 1,
+				"bathroom_type": "shared",
+				"rooms": {
+					"id": 853,
+					"name": "Queen Bedroom D",
+					"description": "This clean, shiny and charming room is available in Columbia Heights, Washington DC."
+				},
+				"prices": {
+					"base_price": 1625,
+					"price_dec": 2025,
+					"price_nov": 2050,
+					"price_oct": 2025,
+					"price_sep": 1950,
+					"price_aug": 2000,
+					"price_jul": 2050,
+					"price_jun": 2050,
+					"price_may": 2025,
+					"price_apr": 2000,
+					"price_mar": 1900,
+					"price_feb": 1825,
+					"price_jan": 1825
+				},
+				"amenities": [
+					{ "name": "Quiet after 10pm" },
+					{ "name": "No self-hosted parties" },
+					{ "name": "No smoking inside" },
+					{ "name": "Air conditioning" },
+					{ "name": "Desk/workspace" },
+					{ "name": "Closet/drawers" }
+				],
+				"available_at": "2025-08-01",
+				"photos": [
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40966/de5cf37fa8f59834cd799ad720b5c14b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40964/37733f0e4d87f355282f2a6ab0b89820.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40965/fd7a8b5d3e8d000aef3ec10daf0b62fc.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55235/8d843d783aabe1dc797dd6e01d052923.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55236/50e0f08ba927fec73e1b6d239685b1e9.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55237/38086804f8198cdbefbaba6a44af9d35.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55238/982b6fd553651190a6193dad05ca0be6.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55239/2df117d9e246a8fb5e0324003a2d0a4b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55240/f86ce98978e64517349ef6197e9a4ac5.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55241/1652f81e681769c27765662563e4bffa.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55242/e0f482f3d77890306155fc5e3e1659bc.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55243/a3822a00915dac8e6f2e783904478e9b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55244/59d4814d2cf71dab6b4b21ea30eed3fb.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residences/242/6IWGTTOZS3S50ST.jpg_photo_jpg.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/56203/02e0f9483fdb21ac2103fe490d824934.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residencefacadephoto/EG545RLJLB8259W.jpg_photo_jpg.jpg"
+					}
+				],
+				"application_url": "https://junehomes.com/residences/washington-dc/columbia-heights/337-columbia-heights/853"
+			},
+			{
+				"id": "r-was-1227harvardnw#b-B-E",
+				"name": "#337 Room E",
+				"room_type": "private",
+				"room_size": 125,
+				"room_size_unit": "sqft",
+				"max_occupancy": 1,
+				"bathroom_type": "shared",
+				"rooms": {
+					"id": 854,
+					"name": "Queen Bedroom E",
+					"description": "This clean, shiny and charming room is available. This room is also available for long-term and short-term rent."
+				},
+				"prices": {
+					"base_price": 1575,
+					"price_dec": 1875,
+					"price_nov": 1900,
+					"price_oct": 1875,
+					"price_sep": 1800,
+					"price_aug": 1850,
+					"price_jul": 1900,
+					"price_jun": 1900,
+					"price_may": 1875,
+					"price_apr": 1850,
+					"price_mar": 1750,
+					"price_feb": 1675,
+					"price_jan": 1675
+				},
+				"amenities": [
+					{ "name": "Quiet after 10pm" },
+					{ "name": "No self-hosted parties" },
+					{ "name": "No smoking inside" },
+					{ "name": "Air conditioning" },
+					{ "name": "Closet/drawers" }
+				],
+				"available_at": "2025-10-05",
+				"photos": [
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/41111/a3944afeb53a56f1fad61fc90a542d21.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40967/f9953e04dc6ffcdec555427fd2d4f4ba.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40968/86b0244ca8b0fb8d624952572586baab.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/roompicture/40969/107bfea1c02be3771a4ec6d3f118460d.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55235/8d843d783aabe1dc797dd6e01d052923.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55236/50e0f08ba927fec73e1b6d239685b1e9.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55237/38086804f8198cdbefbaba6a44af9d35.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55238/982b6fd553651190a6193dad05ca0be6.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55239/2df117d9e246a8fb5e0324003a2d0a4b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55240/f86ce98978e64517349ef6197e9a4ac5.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55241/1652f81e681769c27765662563e4bffa.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55242/e0f482f3d77890306155fc5e3e1659bc.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55243/a3822a00915dac8e6f2e783904478e9b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55244/59d4814d2cf71dab6b4b21ea30eed3fb.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residences/242/6IWGTTOZS3S50ST.jpg_photo_jpg.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/56203/02e0f9483fdb21ac2103fe490d824934.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residencefacadephoto/EG545RLJLB8259W.jpg_photo_jpg.jpg"
+					}
+				],
+				"application_url": "https://junehomes.com/residences/washington-dc/columbia-heights/337-columbia-heights/854"
+			}
+		],
+		"bookings": {
+			"stay_min": 1,
+			"cancellation_policy": "non-refundable",
+			"booking_rules": "Your safety and comfort are our top priorities! To ensure this, we ask all our new members to complete a background and credit check, as well as electronically sign a separate residency agreement. Just a heads up, you'll need to share your ID and Social Security Number (for those in the US) with us. We'll shoot over the agreement right after you book, and we kindly ask you to sign it quickly to guarantee your room. For your credit, we're looking for scores above 550-650, depending on your city and we'll need a clean criminal record too (this doesn't apply to DC).\r\nIf you meet all the requirements, you will receive the agreement which you need to sign within 24 hours."
+		},
+		"prices": {
+			"currency": "usd",
+			"security_deposit": 100,
+			"security_deposit_type": "%",
+			"extra_fees": [
+				{
+					"name": "Utility Management Fee",
+					"description": "Fee for having your utilities and Wi-Fi all ready and set up and ready to be used.",
+					"mandatory": 1,
+					"type": "fixed",
+					"sum": 6,
+					"frequency": "monthly'"
+				}
+			]
+		},
+		"media": {
+			"3d_tour": "https://my.matterport.com/show/?m=7r9TUa3vLSC",
+			"photos": {
+				"property": [
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55235/8d843d783aabe1dc797dd6e01d052923.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55236/50e0f08ba927fec73e1b6d239685b1e9.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55237/38086804f8198cdbefbaba6a44af9d35.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55238/982b6fd553651190a6193dad05ca0be6.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55239/2df117d9e246a8fb5e0324003a2d0a4b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55240/f86ce98978e64517349ef6197e9a4ac5.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55241/1652f81e681769c27765662563e4bffa.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55242/e0f482f3d77890306155fc5e3e1659bc.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55243/a3822a00915dac8e6f2e783904478e9b.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/55244/59d4814d2cf71dab6b4b21ea30eed3fb.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residences/242/6IWGTTOZS3S50ST.jpg_photo_jpg.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/media/residencepicture/56203/02e0f9483fdb21ac2103fe490d824934.jpg"
+					},
+					{
+						"link": "https://storage.googleapis.com/junehomes/residencefacadephoto/EG545RLJLB8259W.jpg_photo_jpg.jpg"
+					}
+				]
+			}
+		},
+		"instructions": {
+			"check_in_earliest": "3PM",
+			"check_in_latest": "9PM",
+			"check_in_contact_person": "Sam",
+			"check_in_instructions": "The welcome email will detail access methods that vary per unit and may entail codes to access a lockbox for physical keys to enter your home or a code to enter on the relevant electronic lock.",
+			"directions": "You will receive a welcome email where you can find the video instruction with details about \"How to access the apartment\".",
+			"house_manual": "You will receive a welcome email 2 days before your move-in date with all the move-in details, and you will get an email with key codes at 2:45pm on the day of your move-in for a 3:00 pm check-in (9:00 pm the latest). For any issues regarding your check-in, you can reach us at +1 (888) 457-6697 all week (Mon-Sun) from 8:00 am to 4:30 pm EDT (CDT).",
+			"check_in_telephone_country": "+1",
+			"check_in_telephone_number": "888-604-6697"
+		}
+	}
+]

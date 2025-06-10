@@ -44,4 +44,7 @@ export class CreateQuoteDto {
 
 	@IsNumber({ optional: true })
 	infants = 0;
+
+	@IsNumber({ optional: true })
+	pets = 0;
 }

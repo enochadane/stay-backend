@@ -185,7 +185,9 @@ export class PartnerService extends BaseService<Partner> {
 		}
 
 		const response = await super.updateOne({ _id: id }, { $set: updates });
-		await this.aggregatorManagerService.init();
+		if (dto.secrets && updates.secrets) {
+			await this.aggregatorManagerService.refreshPartnerInMemory(id, updates.secrets);
+		}
 		return response;
 	}
 

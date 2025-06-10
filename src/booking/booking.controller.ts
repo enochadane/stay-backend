@@ -1,6 +1,12 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { CurrentUser, JwtAuthGuard, User } from '@/nest-auth';
 import { ApiTags } from '@nestjs/swagger';
-import { CreateBookingDto, GetBookingsDto, UpdateHostBookingStatusDto } from './dto/booking.dto';
+import {
+	CreateBookingDto,
+	GetBookingsDto,
+	UpdateHostBookingStatusDto,
+	UpdateHostBookingStatusOnlyDto,
+} from './dto/booking.dto';
 import { BookingService } from '@/booking/booking.service';
 import { BusinessError } from '@/common/business-error';
 import { _pick, getSLugFilter } from '@/core/utils';
@@ -70,6 +76,38 @@ export class BookingController {
 	@Get('by-user-id/:userId')
 	async findAllByUserId(@Param('userId') userId: string) {
 		const bookings = await this.service.find({ user: userId });
+		return bookings;
+	}
+
+	@UseGuards(JwtAuthGuard)
+	@Get('by-my-user')
+	async findAllByMyUser(@CurrentUser() user: User) {
+		return await this.service.find({ user: user.id });
+	}
+
+	@UseGuards(JwtAuthGuard)
+	@Get('by-my-host/:id')
+	async findOneByMyHost(@Param('id') id: string, @CurrentUser() user: User) {
+		const booking = await this.service.findOne(
+			{ ...getSLugFilter(id, 'displayId'), host: user.id },
+			{ populate: ['guest'] },
+		);
+		if (!booking) {
+			throw new BusinessError('NOT_FOUND');
+		}
+		if (booking.v3AccountId) {
+			(booking as any).v3Account = await this.v3AccountService.findAccountByAccountId(booking.v3AccountId);
+		}
+		return booking;
+	}
+
+	@UseGuards(JwtAuthGuard)
+	@Get('by-my-host')
+	async findAllByMyHost(@CurrentUser() user: User) {
+		const bookings = await this.service.find({ host: user.id }, { populate: ['guest', 'user'] });
+
+		await Promise.allSettled(bookings.map((booking) => this.service.getCountByUser(booking)));
+
 		return bookings;
 	}
 
@@ -147,6 +185,19 @@ export class BookingController {
 		return booking;
 	}
 
+	@Get(':id/by-my-user')
+	@UseGuards(JwtAuthGuard)
+	async findByMyUser(@Param('id') id: string, @CurrentUser() user: User) {
+		const booking = await this.service.findOne(
+			{ ...getSLugFilter(id, 'displayId'), user: user.id },
+			{ populate: ['user'] },
+		);
+		if (!booking) {
+			throw new BusinessError('NOT_FOUND');
+		}
+		return booking;
+	}
+
 	/**
 	 * Finds all bookings based on filter criteria.
 	 * @param dto - The data transfer object containing filter criteria.
@@ -183,6 +234,17 @@ export class BookingController {
 	@Patch(':id/host-status')
 	async updateHostStatus(@Param('id') id: string, @Body() dto: UpdateHostBookingStatusDto) {
 		await this.service.updateHostStatus(id, dto);
+		return { ok: true };
+	}
+
+	@UseGuards(JwtAuthGuard)
+	@Patch(':id/host')
+	async updateByHostStatus(
+		@Param('id') id: string,
+		@CurrentUser() user: User,
+		@Body() dto: UpdateHostBookingStatusOnlyDto,
+	) {
+		await this.service.updateHostStatus(id, { status: dto.status, host: user.id.toString() });
 		return { ok: true };
 	}
 

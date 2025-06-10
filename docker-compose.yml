@@ -1,4 +1,19 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stayapp-api
+    container_name: stayapp-api
+    restart: always
+    ports:
+      - "3200:3200"
+    env_file:
+      - .env.staging
+    depends_on:
+      - mongo-db
+      - pg-db
+
   mongo-db:
     image: mongo:8
     platform: linux/arm64
@@ -25,15 +40,6 @@ services:
     volumes:
       - ./.local/pgdata:/var/lib/postgresql/data
       - ./.sql/pg:/docker-entrypoint-initdb.d
-
-  redis-db:
-    image: redis:7-alpine
-    platform: linux/arm64
-    ports:
-      - "6379:6379"
-    command: redis-server --save 60 1 --loglevel warning
-    volumes:
-      - ./.local/redis-data:/data
 
 networks:
   default:

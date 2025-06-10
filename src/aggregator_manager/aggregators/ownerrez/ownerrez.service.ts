@@ -11,11 +11,13 @@ import { Partner } from '../../partner/partner.schema';
 import { OwnerRezParserService } from './ownerrez-parser.service';
 import { ConfigService } from '@nestjs/config';
 import { getFirstOfAllFields, parseResponse } from '@/core/utils';
+import * as xml2js from 'xml2js';
 import {
 	OwnerRezListing,
 	OwnerRezListingCalendar,
 	OwnerRezListingContent,
 	OwnerRezListingPricing,
+	OwnerRezLodgingConfigurationIndex,
 } from './ownerrez.types';
 import { BusinessError } from '@/common/business-error';
 import { StayappQuoteService } from '@/quote/stayapp-quote.service';
@@ -25,6 +27,13 @@ import { Inquiry } from '@/inquiry/inquiry.schema';
 import { Guest } from '@/guest/guest.schema';
 import { User } from '@/user/user.schema';
 import { Phone } from '@/nest-auth';
+import {
+	ValidatePartnerCredentialsDto,
+	ValidatePartnerCredentialsResponse,
+	GetAvailableListingsDto,
+	GetAvailableListingsResponse,
+	AvailableListing,
+} from '../../partner/dto/validate-partner.dto';
 
 /**
  * Interface for credentials used to authenticate with the OwnerRez API
@@ -50,6 +59,9 @@ export class OwnerRezService extends AggregatorService {
 	readonly logger = new AppLogger(OwnerRezService.name);
 	axios: Axios;
 
+	// Cache for lodging configuration defaults to avoid repeated API calls
+	private lodgingConfigDefaults: Map<string, OwnerRezLodgingConfigurationIndex> = new Map();
+
 	constructor(
 		private readonly configService: ConfigService,
 		private readonly ownerRezParserService: OwnerRezParserService,
@@ -73,17 +85,17 @@ export class OwnerRezService extends AggregatorService {
 	}
 
 	/**
-	 * Creates a standardized context object for structured logging to Datadog
-	 * @param partner Partner object
-	 * @param externalId Optional external ID of the listing
+	 * Creates a standardized log context for OwnerRez operations
+	 * @param partner The partner object
+	 * @param externalId Optional external listing ID
 	 * @param operation Optional operation name
 	 * @returns Context object for structured logging
 	 */
 	private getLogContext(partner: Partner, externalId?: string, operation?: string): Record<string, any> {
 		return {
 			aggregator: 'ownerrez',
-			partner_id: partner.id.toString(),
-			partner_name: partner.name,
+			partner_id: partner.id?.toString() || 'temporary',
+			partner_name: partner.name || null,
 			account_id: partner.accountId,
 			external_id: externalId || null,
 			operation: operation || null,
@@ -158,16 +170,17 @@ export class OwnerRezService extends AggregatorService {
 		this.logMessage('debug', `API URL: ${this.configService.get('OWNER_REZ_API_URL')}`, context);
 
 		try {
-			// Fetch listing index
-			const response = await parseResponse(
-				this.axios.get(`/haapi/haxml/${partner.accountId}/listingindex`, {
-					auth: await this.getAuth(partner),
-				}),
-			);
+			const [listingIndexResponse, lodgingConfigDefaults] = await Promise.all([
+				parseResponse(
+					this.axios.get(`/haapi/haxml/${partner.accountId}/listingindex`, {
+						auth: await this.getAuth(partner),
+					}),
+				),
+				this.getLodgingConfigurationDefaults(partner),
+			]);
 
-			const advertisers = response?.advertiserListingContentIndex?.advertiser || [];
+			const advertisers = listingIndexResponse?.advertiserListingContentIndex?.advertiser || [];
 
-			// Extract listing data
 			const ownerRezListings: OwnerRezListing[] = advertisers
 				.map((advertiser: { listingContentIndexEntry: any[]; assignedId: any[] }) =>
 					advertiser?.listingContentIndexEntry?.map((listingContent) => ({
@@ -183,16 +196,15 @@ export class OwnerRezService extends AggregatorService {
 
 			this.logMessage('debug', `Found ${ownerRezListings.length || 0} listings in OwnerRez`, context, {
 				listing_count: ownerRezListings.length || 0,
+				has_defaults: Boolean(lodgingConfigDefaults),
 			});
 
-			// Process each listing
 			const listings: Listing[] = [];
 			for (const ownerRezListing of ownerRezListings) {
 				const listingContext = this.getLogContext(partner, ownerRezListing.externalId, 'processingListing');
 				this.logMessage('debug', 'Processing listing', listingContext);
 
 				try {
-					// Fetch all listing data in parallel
 					const [listingData, calendar, pricing, reviews, lodgingConfiguration] = await Promise.all([
 						this.getListingContent(partner, ownerRezListing.externalId),
 						this.getCalendar(partner, ownerRezListing.externalId),
@@ -203,7 +215,6 @@ export class OwnerRezService extends AggregatorService {
 
 					this.logMessage('debug', 'Successfully fetched all listing data from API', listingContext);
 
-					// Combine all data into the listing object
 					ownerRezListing.content = listingData;
 					ownerRezListing.calendar = calendar;
 					ownerRezListing.pricing = pricing;
@@ -214,6 +225,7 @@ export class OwnerRezService extends AggregatorService {
 					const listing = await this.ownerRezParserService.mapOwnerRezListingToDBListing(
 						partner,
 						ownerRezListing,
+						lodgingConfigDefaults,
 					);
 					this.logMessage('debug', 'Successfully mapped to DB listing format', listingContext);
 
@@ -223,7 +235,6 @@ export class OwnerRezService extends AggregatorService {
 						error_name: error.name,
 						error_stack: error.stack,
 					});
-					// Continue with next listing instead of failing the entire sync
 				}
 			}
 
@@ -507,6 +518,59 @@ export class OwnerRezService extends AggregatorService {
 	}
 
 	/**
+	 * Fetches lodging configuration defaults from OwnerRez account-level settings
+	 * @param partner Partner object
+	 * @returns Promise resolving to lodging configuration defaults
+	 */
+	async getLodgingConfigurationDefaults(partner: Partner): Promise<OwnerRezLodgingConfigurationIndex | null> {
+		const cacheKey = partner.accountId;
+		const logPrefix = this.getLogPrefix(partner.name);
+
+		if (this.lodgingConfigDefaults.has(cacheKey)) {
+			this.logger.debug(`${logPrefix} Using cached lodging configuration defaults`);
+			return this.lodgingConfigDefaults.get(cacheKey)!;
+		}
+
+		try {
+			this.logger.debug(`${logPrefix} Fetching lodging configuration defaults from API`);
+
+			const response = await parseResponse(
+				this.axios.get(`/haapi/haxml/${partner.accountId}/lodgingconfigindex`, {
+					auth: await this.getAuth(partner),
+				}),
+			);
+
+			const configIndex = response?.advertiserLodgingConfigurationContentIndex;
+
+			if (configIndex) {
+				// Extract the lodging configuration defaults from the advertiser section
+				const advertiser = configIndex.advertiser?.[0] || configIndex.advertiser;
+				const defaults =
+					advertiser?.lodgingConfigurationDefaults?.[0] || advertiser?.lodgingConfigurationDefaults;
+
+				// Create a structure that includes both defaults and the full index for compatibility
+				const enhancedDefaults = {
+					...configIndex,
+					defaults: defaults || {},
+				};
+
+				this.lodgingConfigDefaults.set(cacheKey, enhancedDefaults);
+				this.logger.debug(`${logPrefix} Successfully fetched and cached lodging configuration defaults`, {
+					has_defaults: Boolean(defaults),
+					defaults_keys: defaults ? Object.keys(defaults) : [],
+				});
+				return enhancedDefaults as OwnerRezLodgingConfigurationIndex;
+			} else {
+				this.logger.warn(`${logPrefix} No lodging configuration defaults found in response`);
+				return null;
+			}
+		} catch (error) {
+			this.logger.error(`${logPrefix} Error fetching lodging configuration defaults: ${error.message}`);
+			return null;
+		}
+	}
+
+	/**
 	 * Fetches advertiser index data from OwnerRez
 	 * @param partner Partner object
 	 * @returns Promise resolving to array of advertiser data
@@ -696,6 +760,411 @@ export class OwnerRezService extends AggregatorService {
 				context,
 				errorDetails,
 			);
+		}
+	}
+
+	/**
+	 * Validates partner credentials and checks account status
+	 * @param dto Validation request data
+	 * @returns Promise resolving to validation result
+	 */
+	async validateCredentials(dto: ValidatePartnerCredentialsDto): Promise<ValidatePartnerCredentialsResponse> {
+		const context = { aggregator: 'ownerrez', account_id: dto.accountId, operation: 'validateCredentials' };
+		this.logMessage('debug', 'Starting credential validation', context);
+
+		try {
+			// Create a temporary partner object for authentication
+			const tempPartner = new Partner({
+				accountId: dto.accountId,
+				memory: {
+					auth: {
+						username: dto.username,
+						password: dto.password,
+					},
+				},
+			});
+
+			// Test authentication by fetching advertiser index
+			let advertisers: any[];
+			try {
+				// Use raw axios call first to properly handle authentication errors
+				const auth = await this.getAuth(tempPartner);
+				const rawResponse = await this.axios.get(
+					`/haapi/haxml/advertiserindex?type=${auth.username}&key=${auth.password}`,
+					{
+						auth,
+					},
+				);
+
+				// If we get here, authentication succeeded, now parse the response
+				let data = rawResponse.data;
+				if (
+					rawResponse.headers?.['content-type']?.includes('application/xml') ||
+					rawResponse.headers?.['content-type']?.includes('text/xml')
+				) {
+					const parser = new xml2js.Parser({ mergeAttrs: true });
+					data = await parser.parseStringPromise(data);
+				}
+
+				advertisers =
+					getFirstOfAllFields(data?.advertisersContentIndex, ['advertiserIndexEntry'])
+						?.advertiserIndexEntry || [];
+
+				this.logMessage(
+					'debug',
+					`Successfully authenticated and fetched ${advertisers.length} advertisers`,
+					context,
+				);
+			} catch (authError) {
+				// Handle OwnerRez authentication errors specifically
+				if (authError.response) {
+					const status = authError.response.status;
+					const responseData = authError.response.data;
+
+					this.logMessage('error', `OwnerRez API error: ${status}`, context, {
+						status,
+						response_data: responseData,
+						error_message: authError.message,
+					});
+
+					// OwnerRez typically returns 500 for invalid credentials
+					// Check for specific error patterns in the response
+					if (status === 500 || status === 401 || status === 403) {
+						const errorText =
+							typeof responseData === 'string' ? responseData : JSON.stringify(responseData);
+						if (
+							errorText.toLowerCase().includes('authentication') ||
+							errorText.toLowerCase().includes('invalid') ||
+							errorText.toLowerCase().includes('unauthorized') ||
+							errorText.toLowerCase().includes('denied') ||
+							status === 401 ||
+							status === 403
+						) {
+							return {
+								isValid: false,
+								accountExists: false,
+								hasListings: false,
+								error: 'Invalid username or password',
+							};
+						}
+
+						// For status 500, assume it's auth-related unless proven otherwise
+						if (status === 500) {
+							return {
+								isValid: false,
+								accountExists: false,
+								hasListings: false,
+								error: 'Invalid username or password',
+							};
+						}
+					}
+				}
+
+				// If no response object, it might be a network error
+				if (!authError.response) {
+					this.logMessage('error', `Network or request error: ${authError.message}`, context, {
+						error_code: authError.code,
+						error_message: authError.message,
+					});
+
+					return {
+						isValid: false,
+						accountExists: false,
+						hasListings: false,
+						error: 'Unable to connect to OwnerRez. Please check credentials and try again.',
+					};
+				}
+
+				// Re-throw if it's not an authentication error
+				throw authError;
+			}
+
+			// Check if the account ID exists in the advertiser list
+			const accountExists = advertisers.some((advertiser) => advertiser?.advertiserAssignedId === dto.accountId);
+
+			if (!accountExists) {
+				this.logMessage('warn', 'Account ID not found in advertiser index', context, {
+					found_accounts: advertisers.map((a) => a?.advertiserAssignedId),
+				});
+				return {
+					isValid: false,
+					accountExists: false,
+					hasListings: false,
+					error: 'Account ID not found',
+				};
+			}
+
+			// Test fetching listings index to ensure we have access (without full processing)
+			let listingIndexResponse: any;
+			try {
+				listingIndexResponse = await parseResponse(
+					this.axios.get(`/haapi/haxml/${dto.accountId}/listingindex`, {
+						auth: await this.getAuth(tempPartner),
+					}),
+				);
+			} catch (listingError) {
+				// Handle listing access errors
+				if (listingError.response?.status === 401 || listingError.response?.status === 403) {
+					return {
+						isValid: false,
+						accountExists: true,
+						hasListings: false,
+						error: 'Invalid credentials or insufficient permissions',
+					};
+				}
+				throw listingError;
+			}
+
+			const advertisersData = listingIndexResponse?.advertiserListingContentIndex?.advertiser || [];
+			const listingCount = advertisersData
+				.map(
+					(advertiser: { listingContentIndexEntry: any[] }) =>
+						advertiser?.listingContentIndexEntry?.length || 0,
+				)
+				.reduce((total, count) => total + count, 0);
+
+			const hasListings = listingCount > 0;
+
+			this.logMessage('debug', 'Credential validation completed successfully', context, {
+				listing_count: listingCount,
+				has_listings: hasListings,
+			});
+
+			return {
+				isValid: true,
+				accountExists: true,
+				hasListings,
+				listingCount,
+			};
+		} catch (error) {
+			this.logMessage('error', `Credential validation failed: ${error.message}`, context, {
+				error_name: error.name,
+				error_stack: error.stack,
+			});
+
+			// Determine the type of error
+			if (error.response?.status === 401 || error.response?.status === 403) {
+				return {
+					isValid: false,
+					accountExists: false,
+					hasListings: false,
+					error: 'Invalid username or password',
+				};
+			}
+
+			return {
+				isValid: false,
+				accountExists: false,
+				hasListings: false,
+				error: error.message || 'Validation failed',
+			};
+		}
+	}
+
+	/**
+	 * Fetches available listings for partner selection
+	 * @param dto Request data with credentials
+	 * @returns Promise resolving to available listings
+	 */
+	async getAvailableListings(dto: GetAvailableListingsDto): Promise<GetAvailableListingsResponse> {
+		const context = { aggregator: 'ownerrez', account_id: dto.accountId, operation: 'getAvailableListings' };
+		this.logMessage('debug', 'Fetching available listings for selection', context);
+
+		try {
+			// Create a temporary partner object for authentication
+			const tempPartner = new Partner({
+				accountId: dto.accountId,
+				memory: {
+					auth: {
+						username: dto.username,
+						password: dto.password,
+					},
+				},
+			});
+
+			// Fetch listing index first
+			let listingIndexResponse: any;
+			try {
+				listingIndexResponse = await parseResponse(
+					this.axios.get(`/haapi/haxml/${dto.accountId}/listingindex`, {
+						auth: await this.getAuth(tempPartner),
+					}),
+				);
+			} catch (authError) {
+				// Handle authentication errors specifically
+				if (authError.response) {
+					const status = authError.response.status;
+					this.logMessage('error', `OwnerRez API error while fetching listings: ${status}`, context, {
+						status,
+						error_message: authError.message,
+					});
+
+					if (status === 401 || status === 403 || status === 500) {
+						throw new Error('Invalid credentials or insufficient permissions');
+					}
+				}
+				throw new Error('Failed to fetch available listings');
+			}
+
+			const advertisers = listingIndexResponse?.advertiserListingContentIndex?.advertiser || [];
+
+			const basicListings = advertisers
+				.map((advertiser: { listingContentIndexEntry: any[]; assignedId: any[] }) =>
+					advertiser?.listingContentIndexEntry?.map((listingContent) => ({
+						externalId: listingContent?.listingExternalId?.[0],
+						advertiserId: advertiser?.assignedId?.[0],
+						active: listingContent?.active?.[0] === 'true' || listingContent?.active?.[0] === true,
+						lastUpdatedDate: listingContent?.lastUpdatedDate?.[0],
+						listingUrl: listingContent?.listingUrl?.[0],
+					})),
+				)
+				.flat()
+				.filter(Boolean)
+				.filter((listing) => listing.externalId);
+
+			this.logMessage('debug', `Found ${basicListings.length} listings, fetching detailed info`, context);
+
+			// Fetch detailed information for each listing
+			const availableListings: AvailableListing[] = [];
+
+			for (const basicListing of basicListings) {
+				const listingContext = this.getLogContext(
+					tempPartner,
+					basicListing.externalId,
+					'fetchingListingDetails',
+				);
+
+				try {
+					// Fetch detailed listing content and lodging configuration in parallel
+					const [listingContent, lodgingConfiguration] = await Promise.all([
+						this.getListingContent(tempPartner, basicListing.externalId),
+						this.getLodgingConfiguration(tempPartner, basicListing.externalId),
+					]);
+
+					// Extract the information we need for table display
+					const headline = listingContent?.adContent?.headline;
+					const title =
+						(typeof headline === 'string' ? headline : headline?.text?.textValue) ||
+						`Listing ${basicListing.externalId}`;
+
+					const location = listingContent?.location || {};
+					const address = (location as any).address || {};
+
+					// Build address string from components
+					const addressComponents = [
+						address.addressLine1,
+						address.city,
+						address.stateOrProvince,
+						address.country,
+					].filter(Boolean);
+					const fullAddress =
+						addressComponents.length > 0 ? addressComponents.join(', ') : 'Address not available';
+
+					// Extract room counts
+					const bathroomCount = listingContent?.unit?.bathrooms?.length || 0;
+					const bedroomCount =
+						listingContent?.unit?.bedrooms?.filter((bedroom) => bedroom.roomSubType === 'BEDROOM')
+							?.length || 0;
+
+					// Extract max guests
+					const maxGuests = lodgingConfiguration?.maximumOccupancyRule?.guests || 0;
+
+					// Extract property and room type
+					const propertyType = listingContent?.unit?.propertyType || 'Property';
+
+					// Get first image URL for thumbnail
+					const images = listingContent?.images || [];
+					const thumbnail = images.length > 0 ? images[0].uri : undefined;
+
+					const enhancedListing: AvailableListing = {
+						externalId: basicListing.externalId,
+						title: title,
+						active: basicListing.active,
+						lastUpdated: basicListing.lastUpdatedDate,
+						address: fullAddress,
+						location: {
+							city: address.city || undefined,
+							region: address.stateOrProvince || undefined,
+							country: address.country || undefined,
+						},
+						status: basicListing.active ? 'published' : 'unpublished',
+						propertyType: propertyType,
+						roomType: 'Entire place', // OwnerRez typically uses entire properties
+						thumbnail: thumbnail,
+						bedrooms: bedroomCount,
+						bathrooms: bathroomCount,
+						maxGuests: maxGuests,
+					};
+
+					availableListings.push(enhancedListing);
+
+					this.logMessage('debug', 'Successfully processed listing details', listingContext, {
+						title: title,
+						address: fullAddress,
+						bedrooms: bedroomCount,
+						bathrooms: bathroomCount,
+						maxGuests: maxGuests,
+					});
+				} catch (error) {
+					this.logMessage(
+						'warn',
+						`Failed to fetch details for listing ${basicListing.externalId}: ${error.message}`,
+						listingContext,
+					);
+
+					// Fall back to basic info if detailed fetch fails
+					const fallbackListing: AvailableListing = {
+						externalId: basicListing.externalId,
+						title: `Listing ${basicListing.externalId}`,
+						active: basicListing.active,
+						lastUpdated: basicListing.lastUpdatedDate,
+						address: 'Details unavailable',
+						location: {
+							city: undefined,
+							region: undefined,
+							country: undefined,
+						},
+						status: basicListing.active ? 'published' : 'unpublished',
+						propertyType: 'Property',
+						roomType: 'Entire place',
+						thumbnail: undefined,
+						bedrooms: undefined,
+						bathrooms: undefined,
+						maxGuests: undefined,
+					};
+
+					availableListings.push(fallbackListing);
+				}
+			}
+
+			this.logMessage(
+				'debug',
+				`Successfully processed ${availableListings.length} listings with detailed info`,
+				context,
+				{
+					listing_count: availableListings.length,
+					active_listings: availableListings.filter((l) => l.active).length,
+					listings_with_details: availableListings.filter((l) => l.bedrooms !== undefined).length,
+				},
+			);
+
+			return {
+				success: true,
+				listings: availableListings,
+				total: availableListings.length,
+			};
+		} catch (error) {
+			this.logMessage('error', `Error fetching available listings: ${error.message}`, context, {
+				error_name: error.name,
+				error_stack: error.stack,
+			});
+
+			return {
+				success: false,
+				listings: [],
+				total: 0,
+				error: error.message || 'Failed to fetch listings',
+			};
 		}
 	}
 }

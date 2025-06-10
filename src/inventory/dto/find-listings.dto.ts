@@ -1,5 +1,6 @@
 import { IsString, IsNested, IsBoolean, IsEnum } from '@hippo-oss/nest-dto/openapi';
 import { JoiSchema, JoiSchemaOptions, getClassSchema } from 'joi-class-decorators';
+import * as Joi from 'joi';
 import { FilterDto } from '@/common/filter.dto';
 import { SUBSCRIPTION_TYPE } from '@/payment/payment.constants';
 import { DateStringRegex } from '@/core/utils';
@@ -48,6 +49,9 @@ export class WhereListingDto {
 
 	@IsString({ optional: true })
 	country?: string;
+
+	@IsString({ optional: true })
+	postalCode?: string;
 
 	@JoiSchema(getClassSchema(DateRangeDto).optional())
 	@IsNested({ type: DateRangeDto, optional: true })
@@ -108,6 +112,19 @@ export class WhereAdminListingDto extends WhereMyListingDto {
 
 	@IsString({ optional: true })
 	hostEmail?: string;
+
+	@IsString({ optional: true })
+	searchQuery?: string;
+
+	@IsEnum({ optional: true, enum: SUBSCRIPTION_TYPE })
+	subscriptionPlan?: SUBSCRIPTION_TYPE;
+
+	@JoiSchema(Joi.string().valid('direct', 'byrequest', 'inquiry').optional())
+	@IsString({ optional: true })
+	bookingType?: string;
+
+	@IsBoolean({ optional: true })
+	scottStay?: boolean;
 }
 
 @JoiSchemaOptions({

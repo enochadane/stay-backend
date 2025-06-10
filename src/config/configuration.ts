@@ -1,10 +1,11 @@
 import Joi from 'joi';
 
+const SCHEDULE_NEVER = '0 0 0 1 1 1' as const;
+
 export const ConfigurationSchema = Joi.object({
 	/* General */
 	ENVIRONMENT: Joi.string().required(),
-	PORT: Joi.number().default(3000),
-	API_URL: Joi.string().required(),
+	PORT: Joi.number().required(),
 	CLIENT_URL: Joi.string().required(),
 	ASSETS_URL: Joi.string().required(),
 
@@ -36,9 +37,9 @@ export const ConfigurationSchema = Joi.object({
 	REDAWNING_CHANGES_INITIALIZED_DATE: Joi.string().default(
 		new Date(new Date().getTime() - 1000 * 60 * 60 * 24 * 7).toISOString().slice(0, 10),
 	),
-	REDAWNING_IMPORT_CHANGE_SCHEDULE: Joi.string().required(),
-	REDAWNING_IMPORT_ALL_SCHEDULE: Joi.string().required(),
-	REDAWNING_STATUS_SYNC_SCHEDULE: Joi.string().required(),
+	REDAWNING_IMPORT_CHANGE_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
+	REDAWNING_IMPORT_ALL_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
+	REDAWNING_STATUS_SYNC_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
 	REDAWNING_QUOTE_TTL: Joi.number().default(60 * 10),
 
 	/* Booking.com */
@@ -48,8 +49,8 @@ export const ConfigurationSchema = Joi.object({
 
 	/* Stayapp */
 	STAYAPP_QUOTE_TTL: Joi.number().default(60 * 60 * 2),
-	STAYAPP_IMPORT_CHANGE_SCHEDULE: Joi.string().required(),
-	EXPIRE_OLD_BY_REQUEST_BOOKINGS_SCHEDULE: Joi.string().required(),
+	STAYAPP_IMPORT_CHANGE_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
+	EXPIRE_OLD_BY_REQUEST_BOOKINGS_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
 
 	/* Payment */
 	STRIPE_SECRET_KEY: Joi.string().required(),
@@ -59,25 +60,25 @@ export const ConfigurationSchema = Joi.object({
 	SENDGRID_API_KEY: Joi.string().required(),
 	FROM_EMAIL: Joi.string().default('no-reply@stayapp.co'),
 	FROM_EMAIL_NAME: Joi.string().default('Stay'),
-	SUPPORT_EMAIL: Joi.string().required(),
+	SUPPORT_EMAIL: Joi.string().default('contact@stayapp.com'),
 	SUPPORT_EMAIL_NAME: Joi.string().default('Stay'),
-	FINANCE_EMAIL: Joi.string().required(),
+	FINANCE_EMAIL: Joi.string().default('finance@stayapp.com'),
 	FINANCE_EMAIL_NAME: Joi.string().default('Stay'),
-	SALES_EMAIL: Joi.string().required(),
+	SALES_EMAIL: Joi.string().default('sales@stayapp.com'),
 	SALES_EMAIL_NAME: Joi.string().default('Stay'),
 	SEND_BOOKING_EMAIL_TO_FINANCE: Joi.boolean().default(false),
 	BCC_INQUIRY_EMAIL: Joi.string().default('inquiries@stayapp.co'),
 
 	/* Sync Calendar */
-	SYNC_CALENDAR_SCHEDULE: Joi.string().required(),
+	SYNC_CALENDAR_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
 
 	TWILIO_ACCOUNT_SID: Joi.string().required(),
 	TWILIO_AUTH_TOKEN: Joi.string().required(),
 	TWILIO_FROM_PHONE_NO: Joi.string().required(),
-	MIGRATE_GUEST_BOOKINGS: Joi.string().required(),
+	MIGRATE_GUEST_BOOKINGS: Joi.string().default(SCHEDULE_NEVER),
 	KLAVIYO_PRIVATE_API_KEY: Joi.string().required(),
 	KLAVIYO_DEFAULT_LIST: Joi.string().required(),
-	KLAVIYO_FEED_SYNC_SCHEDULE: Joi.string().required(),
+	KLAVIYO_FEED_SYNC_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
 
 	/* Storage */
 	STORAGE_ENDPOINT: Joi.string().required(),
@@ -85,10 +86,10 @@ export const ConfigurationSchema = Joi.object({
 	STORAGE_SECRET_ACCESS_KEY: Joi.string().required(),
 	BUCKET: Joi.string().required(),
 
-	META_FEED_SYNC_SCHEDULE: Joi.string().required(),
+	META_FEED_SYNC_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
 
 	/* Listings from price */
-	MIGRATION_LISTINGS_FROM_PRICE_SCHEDULE: Joi.string(),
+	MIGRATION_LISTINGS_FROM_PRICE_SCHEDULE: Joi.string().default(SCHEDULE_NEVER),
 
 	/* ImageKit */
 	IMAGEKIT_PUBLIC_KEY: Joi.string().required().description('ImageKit public key'),
@@ -100,7 +101,9 @@ export const ConfigurationSchema = Joi.object({
 		.description('ImageKit URL endpoint'),
 
 	/* Aggregator */
-	AGGREGATOR_IMPORT_ALL_SCHEDULE: Joi.string().description('Schedule for importing all listings from aggregators'),
+	AGGREGATOR_IMPORT_ALL_SCHEDULE: Joi.string()
+		.default(SCHEDULE_NEVER)
+		.description('Schedule for importing all listings from aggregators'),
 
 	/* Owner Rez */
 	OWNER_REZ_API_URL: Joi.string().required(),
@@ -124,4 +127,6 @@ export const ConfigurationSchema = Joi.object({
 
 	DATADOG_API_KEY: Joi.string().description('Datadog API Key'),
 	DATADOG_SERVER_SITE: Joi.string().default('datadoghq.com').description('Datadog Server Site'),
+
+	SWAGGER: Joi.boolean().default(true).description('Enable Swagger documentation'),
 });

@@ -194,3 +194,44 @@ export const UserSchema = BaseSchemaFactory.createForClass(User);
 // 	{ 'phone.number': 1 },
 // 	{ unique: true, partialFilterExpression: { 'phone.number': { $type: 'string' } } },
 // );
+
+// Add indexes for faster host lookups
+UserSchema.index({ email: 1 }, { name: 'email_index' });
+UserSchema.index({ email: 'text' }, { name: 'email_text_index' });
+
+// Add case-insensitive email index for case-insensitive searches - removed collation
+UserSchema.index(
+	{ email: 1 },
+	{
+		name: 'user_email_insensitive_index',
+		background: true,
+	},
+);
+
+// Add compound index for commonly queried fields together
+UserSchema.index(
+	{ email: 1, firstName: 1, lastName: 1 },
+	{
+		name: 'user_lookup_fields_index',
+		background: true,
+	},
+);
+
+// Add sparse index for faster lookups when filtering
+UserSchema.index(
+	{ role: 1 },
+	{
+		name: 'user_role_index',
+		background: true,
+		sparse: true,
+	},
+);
+
+// Add specific index for host email lookup by listings
+UserSchema.index(
+	{ email: 1 },
+	{
+		name: 'host_email_lookup_index',
+		background: true,
+	},
+);

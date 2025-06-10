@@ -9,7 +9,6 @@ import { serializeError } from 'serialize-error';
 import os from 'os';
 
 const hostname = os.hostname();
-
 export const newLogger = new LogLayer({
 	errorSerializer: serializeError,
 	transport: [

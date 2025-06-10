@@ -11,6 +11,7 @@ import { SendEmailOptions } from '@/email/email.service';
 import { Inquiry } from '@/inquiry/inquiry.schema';
 import { Guest } from '@/guest/guest.schema';
 import { MongoId } from '@/core/types';
+import { ValidatePartnerCredentialsDto, GetAvailableListingsDto } from '../partner/dto/validate-partner.dto';
 
 export const AGGREGATOR_SERVICES = Symbol('AGGREGATOR_SERVICES');
 
@@ -28,6 +29,7 @@ export abstract class AggregatorService {
 	abstract name: string;
 
 	partners: Partner[];
+	partnersById: Map<string, Partner> = new Map();
 
 	abstract secretKeys: string[];
 
@@ -224,4 +226,18 @@ export abstract class AggregatorService {
 	): Promise<Partial<Listing>> {
 		return null;
 	}
+
+	/**
+	 * Validates partner credentials (optional implementation)
+	 * Input: dto: ValidatePartnerCredentialsDto
+	 * Output: Promise<any>
+	 */
+	async validateCredentials?(dto: ValidatePartnerCredentialsDto): Promise<any>;
+
+	/**
+	 * Fetches available listings for selection (optional implementation)
+	 * Input: dto: GetAvailableListingsDto
+	 * Output: Promise<any>
+	 */
+	async getAvailableListings?(dto: GetAvailableListingsDto): Promise<any>;
 }

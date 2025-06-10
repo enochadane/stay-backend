@@ -7,6 +7,7 @@ import { ApiFilterQuery } from '@/core/pipes/parse-json.pipe';
 import { handleWhereSearchTerm } from '@/core/utils';
 import { CreatePartnerDto, UpdatePartnerDto } from './dto/create-partner.dto';
 import { FindPartnerDto } from './dto/find-partner.dto';
+import { ValidatePartnerCredentialsDto, GetAvailableListingsDto } from './dto/validate-partner.dto';
 import { AggregatorManagerService } from '../aggregator-manager.service';
 import mongoose from 'mongoose';
 import { Request } from '@/core/types';
@@ -81,7 +82,7 @@ export class PartnerController {
 		this.logger.debug(`Syncing partner ${id}`);
 
 		try {
-			const report = await this.aggregatorManagerService.sync(id);
+			const report = await this.aggregatorManagerService.sync(id, 0, false, true);
 			await this.service.updateOne({ _id: id }, { $set: { lastSyncedAt: new Date(), lastSyncError: null } });
 			return {
 				success: true,
@@ -108,5 +109,27 @@ export class PartnerController {
 		return {
 			acknowledge: true,
 		};
+	}
+
+	/**
+	 * Validates partner credentials and account information
+	 * Input: dto: ValidatePartnerCredentialsDto
+	 * Output: Promise<any>
+	 */
+	@Post('validate-credentials')
+	@UseGuards(AdminGuard)
+	async validateCredentials(@Body() dto: ValidatePartnerCredentialsDto) {
+		return this.aggregatorManagerService.validatePartnerCredentials(dto);
+	}
+
+	/**
+	 * Fetches available listings for partner selection
+	 * Input: dto: GetAvailableListingsDto
+	 * Output: Promise<any>
+	 */
+	@Post('available-listings')
+	@UseGuards(AdminGuard)
+	async getAvailableListings(@Body() dto: GetAvailableListingsDto) {
+		return this.aggregatorManagerService.getAvailableListings(dto);
 	}
 }

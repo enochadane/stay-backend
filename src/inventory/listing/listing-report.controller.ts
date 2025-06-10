@@ -9,6 +9,7 @@ import { RoleGuard } from '@/auth/guards/role.guard';
 import { UserRole } from '@/user/user.schema';
 import { AppLogger } from '@/app.logger';
 import { GeoReportService } from './services/geo-report.service';
+import { ListingSearchService } from './services/listing-search.service';
 
 @Controller('listings-reports')
 @ApiTags('Listing Reports')
@@ -20,6 +21,7 @@ export class ListingReportController {
 	constructor(
 		private readonly listingReportService: ListingReportService,
 		private readonly geoReportService: GeoReportService,
+		private readonly listingSearchService: ListingSearchService,
 	) {}
 
 	/**
@@ -43,7 +45,7 @@ export class ListingReportController {
 	}
 
 	/**
-	 * Finds listings based on filter criteria.
+	 * Finds listings based on filter criteria using optimized MongoDB query engine.
 	 * @param filter - The filter criteria for listings.
 	 * @returns A promise that resolves to the filtered listings.
 	 */
@@ -51,7 +53,8 @@ export class ListingReportController {
 	@UseGuards(JwtAuthGuard, RoleGuard(UserRole.ADMIN, UserRole.SALE))
 	@ApiFilterQuery('filter', FilterAdminListingDto)
 	async find(@Query('filter') filter: FilterAdminListingDto) {
-		return this.listingReportService.findListings(filter);
+		this.logger.log(`Finding listings with filter: ${JSON.stringify(filter)}`);
+		return this.listingSearchService.findListings(filter);
 	}
 
 	/**

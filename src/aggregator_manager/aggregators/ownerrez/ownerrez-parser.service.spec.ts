@@ -359,6 +359,7 @@ describe('OwnerRezParserService', () => {
 				mockHost,
 				mockPartner,
 				mockOwnerRezListing as unknown as OwnerRezListing,
+				null, // No lodging config defaults for this test
 			);
 
 			// Assert
@@ -533,6 +534,7 @@ describe('OwnerRezParserService', () => {
 				mockHost,
 				mockPartner,
 				minimalOwnerRezListing as unknown as OwnerRezListing,
+				null, // No lodging config defaults for this test
 			);
 
 			// Assert
@@ -561,7 +563,7 @@ describe('OwnerRezParserService', () => {
 
 			// Assert
 			expect(userService.findById).toHaveBeenCalledWith(mockPartner.host);
-			expect(service.mapListing).toHaveBeenCalledWith(mockHost, mockPartner, mockOwnerRezListing);
+			expect(service.mapListing).toHaveBeenCalledWith(mockHost, mockPartner, mockOwnerRezListing, undefined);
 			expect(calendarParserService.parseCalendar).toHaveBeenCalledWith(
 				mockOwnerRezListing,
 				listing,

@@ -21,6 +21,10 @@ import { PartnerModule } from '@/aggregator_manager/partner/partner.module';
 import { ListingReportController } from './listing-report.controller';
 import { AggregatorManagerModule } from '@/aggregator_manager/aggregator-manager.module';
 import { GeoReportService } from './services/geo-report.service';
+import { ListingQueryBuilderService } from './services/listing-query-builder.service';
+import { ListingSearchService } from './services/listing-search.service';
+import { ListingReportSearchService } from './services/listing-report-search.service';
+import { ListingReportQueryBuilderService } from './services/listing-report-query-builder.service';
 
 /**
  * Module for managing property listing functionalities within the application.
@@ -52,6 +56,10 @@ import { GeoReportService } from './services/geo-report.service';
 		RedawningDateParserService,
 		ListingReportService,
 		GeoReportService,
+		ListingQueryBuilderService,
+		ListingSearchService,
+		ListingReportSearchService,
+		ListingReportQueryBuilderService,
 	],
 	exports: [
 		ListingService,
@@ -60,6 +68,7 @@ import { GeoReportService } from './services/geo-report.service';
 		SearchService,
 		ListingReportService,
 		GeoReportService,
+		ListingSearchService,
 	],
 	controllers: [ListingController, RedawningController, ListingV4Controller, ListingReportController],
 })

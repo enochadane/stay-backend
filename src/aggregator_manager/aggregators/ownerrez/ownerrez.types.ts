@@ -42,9 +42,72 @@ export interface OwnerRezLodgingConfiguration {
 	petsAllowedRule: {
 		allowed: boolean;
 	};
+	smokingAllowedRule?: {
+		allowed: boolean;
+	};
 	rentalAgreementFile: {
 		rentalAgreementPdfUrl: string;
 	};
+}
+
+export interface OwnerRezLodgingConfigurationDefaults {
+	checkInTime?: string[] | string;
+	checkOutTime?: string[] | string;
+	cancellationPolicy?: Array<{
+		policy?: string[];
+		policyPeriod?: Array<{
+			nightsBeforeCheckin?: string[];
+			refundPercent?: string[];
+		}>;
+	}>;
+	childrenAllowedRule?: Array<{
+		allowed?: string[];
+		note?: string[];
+	}>;
+	eventsAllowedRule?: Array<{
+		allowed?: string[];
+	}>;
+	maximumOccupancyRule?:
+		| Array<{
+				guests?: string[];
+		  }>
+		| {
+				guests?: string;
+		  };
+	minimumAgeRule?: Array<{
+		age?: string[];
+	}>;
+	petsAllowedRule?:
+		| Array<{
+				allowed?: string[];
+		  }>
+		| {
+				allowed?: string;
+		  };
+	smokingAllowedRule?:
+		| Array<{
+				allowed?: string[];
+		  }>
+		| {
+				allowed?: string;
+		  };
+}
+
+export interface OwnerRezAdvertiser {
+	assignedId: string[];
+	lodgingConfigurationDefaults: OwnerRezLodgingConfigurationDefaults[];
+	lodgingConfigurationIndexEntry?: Array<{
+		externalId?: string[];
+		lastUpdatedDate?: string[];
+		lodgingConfigurationUrl?: string[];
+	}>;
+}
+
+export interface OwnerRezLodgingConfigurationIndex {
+	documentVersion: string[];
+	advertiser: OwnerRezAdvertiser[];
+	// Enhanced structure to support account-level defaults
+	defaults?: OwnerRezLodgingConfigurationDefaults;
 }
 
 export interface OwnerRezListingContentLocation {

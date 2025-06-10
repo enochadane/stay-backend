@@ -1,6 +1,11 @@
 import { config } from 'dotenv';
 config({ path: '.env' });
 config({ path: `.env.${process.env.APP_ENV}` });
+
+// IMPORTANT: Make sure to import `instrument.ts` at the top of your file.
+// If you're using CommonJS (CJS) syntax, use `require("./instrument.ts");`
+import './instrument';
+
 import { NestFactory, Reflector } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';

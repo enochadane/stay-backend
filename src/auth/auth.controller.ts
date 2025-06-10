@@ -370,22 +370,8 @@ export class AuthController {
 		return { success: true };
 	}
 
-	// @UseGuards(JwtAuthGuard)
-	// @Patch('phone')
-	// async updatePhone(@CurrentUser() user: User, @Body() dto: PhoneDto) {
-	// 	if (user.phone?.number === dto.number && user.phone?.countryCode === dto.countryCode && user.phoneVerified) {
-	// 		throw new BusinessError('PHONE_ALREADY_SAVED');
-	// 	}
-
-	// 	const alreadyExistingUser = await this.userService.findByPhone(dto);
-
-	// 	await this.userService.updateOne(
-	// 		{ _id: user._id },
-	// 		{ $set: { phone: dto, phoneVerified: false, phoneVerifiedAt: null } },
-	// 	);
-
-	// 	await this.otpService.sendOTP({ type: 'phone', value: dto }, {}, user);
-
-	// 	return { success: true };
-	// }
+	@Get('/debug-sentry')
+	getError() {
+		throw new Error('My first Sentry error - setting environment!');
+	}
 }

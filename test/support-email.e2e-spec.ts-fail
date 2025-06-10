@@ -5,6 +5,7 @@ import { AppModule } from '../src/app.module';
 import { ConfigService } from '@nestjs/config';
 import { JoiValidationPipe } from '../src/core/pipes/joi-validation.pipe';
 import { ParseJsonPipe } from '../src/core/pipes/parse-json.pipe';
+import mongoose from 'mongoose';
 
 // Mock sendgrid to avoid actually sending emails
 jest.mock('@sendgrid/mail', () => {
@@ -14,10 +15,34 @@ jest.mock('@sendgrid/mail', () => {
 	};
 });
 
+// Mock any schedules with cron expressions to avoid errors
+jest.mock('@nestjs/schedule', () => {
+	const original = jest.requireActual('@nestjs/schedule');
+	return {
+		...original,
+		ScheduleModule: {
+			forRoot: () => ({
+				module: class ScheduleModule {},
+				providers: [],
+			}),
+		},
+	};
+});
+
 describe('Support Email Endpoint (e2e)', () => {
 	let app: INestApplication;
 
 	beforeAll(async () => {
+		// Connect to MongoDB directly for test
+		const mongoUri = process.env.MONGODB_URI;
+		if (!mongoUri) {
+			throw new Error('MONGODB_URI environment variable is not set');
+		}
+		console.log('Connecting to MongoDB:', mongoUri);
+
+		// Connect to MongoDB directly
+		await mongoose.connect(mongoUri);
+
 		const moduleFixture: TestingModule = await Test.createTestingModule({
 			imports: [AppModule],
 		})
@@ -30,8 +55,11 @@ describe('Support Email Endpoint (e2e)', () => {
 						FROM_EMAIL_NAME: 'Stay',
 						SUPPORT_EMAIL: 'support@stayapp.com',
 						SUPPORT_EMAIL_NAME: 'Stay Support',
+						MONGODB_URI: process.env.MONGODB_URI,
+						MONGODB_DB_NAME: process.env.MONGODB_DB_NAME,
+						JWT_SECRET: process.env.JWT_SECRET || 'testsecret',
 					};
-					return configValues[key];
+					return configValues[key] !== undefined ? configValues[key] : process.env[key];
 				}),
 			})
 			.compile();
@@ -53,6 +81,7 @@ describe('Support Email Endpoint (e2e)', () => {
 	});
 
 	afterAll(async () => {
+		await mongoose.connection.close();
 		await app.close();
 	});
 

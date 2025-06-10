@@ -1,6 +1,6 @@
 import { AppLogger } from '@/app.logger';
 import { Injectable } from '@nestjs/common';
-import { OwnerRezListing } from './ownerrez.types';
+import { OwnerRezListing, OwnerRezLodgingConfigurationIndex } from './ownerrez.types';
 import { Bathroom, Bed, Bedroom, Listing, ListingBookingType, ListingStatus } from '@/inventory/listing/listing.schema';
 import { Partner } from '../../partner/partner.schema';
 import { UserService } from '@/user/user.service';
@@ -137,12 +137,51 @@ export class OwnerRezParserService {
 	/**
 	 * Maps check-in/check-out times from OwnerRez to platform format
 	 * @param ownerRezListing OwnerRez listing data
+	 * @param lodgingConfigDefaults Account-level defaults from OwnerRez
 	 * @returns Object with check-in/check-out times in seconds
 	 */
-	private mapCicoTimes(ownerRezListing: OwnerRezListing): { checkInStart: number; checkOut: number } {
+	private mapCicoTimes(
+		ownerRezListing: OwnerRezListing,
+		lodgingConfigDefaults?: OwnerRezLodgingConfigurationIndex | null,
+	): { checkInStart: number; checkOut: number } {
+		const propertyCheckInTime = ownerRezListing?.lodgingConfiguration?.checkInTime;
+		const propertyCheckOutTime = ownerRezListing?.lodgingConfiguration?.checkOutTime;
+
+		// Use the new defaults structure - handle both array and string formats
+		const accountCheckInTimeRaw = lodgingConfigDefaults?.defaults?.checkInTime;
+		const accountCheckOutTimeRaw = lodgingConfigDefaults?.defaults?.checkOutTime;
+
+		const accountCheckInTime = Array.isArray(accountCheckInTimeRaw)
+			? accountCheckInTimeRaw[0]
+			: accountCheckInTimeRaw;
+		const accountCheckOutTime = Array.isArray(accountCheckOutTimeRaw)
+			? accountCheckOutTimeRaw[0]
+			: accountCheckOutTimeRaw;
+
+		// Use property-specific times if available, otherwise fall back to account defaults, then system defaults
+		const checkInTime = propertyCheckInTime || accountCheckInTime || '15:00';
+		const checkOutTime = propertyCheckOutTime || accountCheckOutTime || '11:00';
+
+		this.logger.debug(
+			`[OwnerRez][${ownerRezListing?.content?.externalId}] Check-in time resolution: property="${propertyCheckInTime}" account="${accountCheckInTime}" final="${checkInTime}"`,
+		);
+		this.logger.debug(
+			`[OwnerRez][${ownerRezListing?.content?.externalId}] Check-out time resolution: property="${propertyCheckOutTime}" account="${accountCheckOutTime}" final="${checkOutTime}"`,
+		);
+
+		const checkInSeconds = getSecondsFromTime(checkInTime);
+		const checkOutSeconds = getSecondsFromTime(checkOutTime);
+
+		this.logger.debug(
+			`[OwnerRez][${ownerRezListing?.content?.externalId}] Converted check-in: ${checkInTime} → ${checkInSeconds} seconds (${checkInSeconds / 3600} hours)`,
+		);
+		this.logger.debug(
+			`[OwnerRez][${ownerRezListing?.content?.externalId}] Converted check-out: ${checkOutTime} → ${checkOutSeconds} seconds (${checkOutSeconds / 3600} hours)`,
+		);
+
 		return {
-			checkInStart: getSecondsFromTime(ownerRezListing?.lodgingConfiguration?.checkInTime || '00:00'),
-			checkOut: getSecondsFromTime(ownerRezListing?.lodgingConfiguration?.checkOutTime || '00:00'),
+			checkInStart: checkInSeconds,
+			checkOut: checkOutSeconds,
 		};
 	}
 
@@ -181,23 +220,53 @@ export class OwnerRezParserService {
 	/**
 	 * Maps pets and children policies from OwnerRez to platform format
 	 * @param ownerRezListing OwnerRez listing data
+	 * @param lodgingConfigDefaults Account-level defaults from OwnerRez
 	 * @returns Object with policy settings
 	 */
-	private mapPolicies(ownerRezListing: OwnerRezListing): {
+	private mapPolicies(
+		ownerRezListing: OwnerRezListing,
+		lodgingConfigDefaults?: OwnerRezLodgingConfigurationIndex | null,
+	): {
 		petsAllowed: boolean;
 		childrenOk: string;
 		smokingAllowed: boolean;
 	} {
+		// Get property-specific values
+		const propertyPetsAllowed = ownerRezListing?.lodgingConfiguration?.petsAllowedRule?.allowed;
+		const propertySmokingAllowed = ownerRezListing?.lodgingConfiguration?.smokingAllowedRule?.allowed;
+
+		// Get account-level defaults - handle both array and object formats
+		const accountPetsAllowedRaw = lodgingConfigDefaults?.defaults?.petsAllowedRule;
+		const accountSmokingAllowedRaw = lodgingConfigDefaults?.defaults?.smokingAllowedRule;
+
+		let accountPetsAllowed: string | undefined;
+		let accountSmokingAllowed: string | undefined;
+
+		if (Array.isArray(accountPetsAllowedRaw)) {
+			accountPetsAllowed = accountPetsAllowedRaw[0]?.allowed?.[0];
+		} else if (accountPetsAllowedRaw) {
+			accountPetsAllowed = accountPetsAllowedRaw.allowed;
+		}
+
+		if (Array.isArray(accountSmokingAllowedRaw)) {
+			accountSmokingAllowed = accountSmokingAllowedRaw[0]?.allowed?.[0];
+		} else if (accountSmokingAllowedRaw) {
+			accountSmokingAllowed = accountSmokingAllowedRaw.allowed;
+		}
+
+		// Use property values if available, otherwise fall back to account defaults
+		const petsAllowedValue = propertyPetsAllowed !== undefined ? propertyPetsAllowed : accountPetsAllowed;
+		const smokingAllowedValue =
+			propertySmokingAllowed !== undefined ? propertySmokingAllowed : accountSmokingAllowed;
+
 		// Handle cases where 'allowed' is either a string 'false' or boolean false
-		const petsAllowed = !(
-			(ownerRezListing?.lodgingConfiguration?.petsAllowedRule?.allowed as any) === 'false' ||
-			ownerRezListing?.lodgingConfiguration?.petsAllowedRule?.allowed === false
-		);
+		const petsAllowed = !(petsAllowedValue === 'false' || petsAllowedValue === false);
+		const smokingAllowed = !(smokingAllowedValue === 'false' || smokingAllowedValue === false);
 
 		return {
 			petsAllowed,
 			childrenOk: 'unknown',
-			smokingAllowed: false,
+			smokingAllowed,
 		};
 	}
 
@@ -491,9 +560,14 @@ export class OwnerRezParserService {
 	 * Maps core properties of the listing
 	 * @param host User host object
 	 * @param ownerRezListing OwnerRez listing data
+	 * @param lodgingConfigDefaults Account-level defaults from OwnerRez
 	 * @returns Partial Listing object with core properties
 	 */
-	private mapCoreProperties(host: User, ownerRezListing: OwnerRezListing): Partial<Listing> {
+	private mapCoreProperties(
+		host: User,
+		ownerRezListing: OwnerRezListing,
+		lodgingConfigDefaults?: OwnerRezLodgingConfigurationIndex | null,
+	): Partial<Listing> {
 		const now = new Date();
 		const showExactLocation = !(
 			(ownerRezListing?.content?.location?.showExactLocation as any) === 'false' ||
@@ -516,7 +590,7 @@ export class OwnerRezParserService {
 			futureBookingMonths: 12,
 			timezoneOffset: now.getTimezoneOffset(),
 			lastAvailabilityUpdate: now,
-			cicoTimes: this.mapCicoTimes(ownerRezListing),
+			cicoTimes: this.mapCicoTimes(ownerRezListing, lodgingConfigDefaults),
 			created: now,
 			calendar: [],
 			customRates: [],
@@ -548,20 +622,77 @@ export class OwnerRezParserService {
 	}
 
 	/**
+	 * Maps content data from OwnerRez to platform format
+	 * @param ownerRezListing OwnerRez listing data
+	 * @param lodgingConfigDefaults Account-level defaults from OwnerRez
+	 * @returns Content object with all required properties
+	 */
+	private mapContent(
+		ownerRezListing: OwnerRezListing,
+		lodgingConfigDefaults?: OwnerRezLodgingConfigurationIndex | null,
+	): any {
+		const textContent = this.mapTextContent(ownerRezListing);
+		const roomCounts = this.mapRoomCounts(ownerRezListing);
+		const policies = this.mapPolicies(ownerRezListing, lodgingConfigDefaults);
+		const propertyType = PROPERTY_TYPE_MAP[ownerRezListing?.content?.unit?.propertyType] || 'house';
+
+		// Get max guests from property or account defaults
+		const propertyMaxGuests = ownerRezListing?.lodgingConfiguration?.maximumOccupancyRule?.guests;
+		const accountMaxGuestsRaw = lodgingConfigDefaults?.defaults?.maximumOccupancyRule;
+
+		let accountMaxGuests: string | undefined;
+		if (Array.isArray(accountMaxGuestsRaw)) {
+			accountMaxGuests = accountMaxGuestsRaw[0]?.guests?.[0];
+		} else if (accountMaxGuestsRaw) {
+			accountMaxGuests = accountMaxGuestsRaw.guests;
+		}
+
+		const sleepMax = this.safeParseInt(propertyMaxGuests?.toString() || accountMaxGuests?.toString(), 0);
+
+		return {
+			amenities: [],
+			...roomCounts,
+			...textContent,
+			...policies,
+			handicapAccessible: false,
+			kitchen: '',
+			licenseCategories: {},
+			licenses: [],
+			sleepingArrangements: this.mapSleepingArrangements(ownerRezListing),
+			location: this.mapLocation(ownerRezListing),
+			photos: this.mapPhotos(ownerRezListing),
+			pool: false,
+			propertyType,
+			roomConfigurations: [],
+			sleepMax,
+			specialTerms: '',
+			squareFeet: this.safeParseFloat(ownerRezListing?.content?.unit?.areaUnit),
+			timezone: null,
+			view: '',
+		};
+	}
+
+	/**
 	 * Maps an OwnerRez listing to the platform's Listing format
 	 * @param host User host object
 	 * @param partner Partner object
 	 * @param ownerRezListing OwnerRez listing data
+	 * @param lodgingConfigDefaults Account-level defaults from OwnerRez
 	 * @returns Promise resolving to the mapped Listing
 	 */
-	async mapListing(host: User, partner: Partner, ownerRezListing: OwnerRezListing): Promise<Listing> {
+	async mapListing(
+		host: User,
+		partner: Partner,
+		ownerRezListing: OwnerRezListing,
+		lodgingConfigDefaults?: OwnerRezLodgingConfigurationIndex | null,
+	): Promise<Listing> {
 		const logPrefix = this.getLogPrefix(partner.name, ownerRezListing);
 
 		try {
 			this.logger.debug(`${logPrefix} Starting detailed property mapping`);
 
 			// Map all parts of the listing
-			const coreProperties = this.mapCoreProperties(host, ownerRezListing);
+			const coreProperties = this.mapCoreProperties(host, ownerRezListing, lodgingConfigDefaults);
 			this.logger.debug(`${logPrefix} Mapped core properties`);
 
 			const bedrooms = this.mapBedrooms(ownerRezListing);
@@ -570,7 +701,7 @@ export class OwnerRezParserService {
 			const bathrooms = this.mapBathrooms(ownerRezListing);
 			this.logger.debug(`${logPrefix} Mapped ${bathrooms.length} bathrooms`);
 
-			const content = this.mapContent(ownerRezListing);
+			const content = this.mapContent(ownerRezListing, lodgingConfigDefaults);
 			this.logger.debug(`${logPrefix} Mapped content`);
 
 			const price = this.mapPrice(ownerRezListing);
@@ -613,49 +744,17 @@ export class OwnerRezParserService {
 	}
 
 	/**
-	 * Maps content data from OwnerRez to platform format
-	 * @param ownerRezListing OwnerRez listing data
-	 * @returns Content object with all required properties
-	 */
-	private mapContent(ownerRezListing: OwnerRezListing): any {
-		const textContent = this.mapTextContent(ownerRezListing);
-		const roomCounts = this.mapRoomCounts(ownerRezListing);
-		const policies = this.mapPolicies(ownerRezListing);
-		const propertyType = PROPERTY_TYPE_MAP[ownerRezListing?.content?.unit?.propertyType] || 'house';
-
-		return {
-			amenities: [],
-			...roomCounts,
-			...textContent,
-			...policies,
-			handicapAccessible: false,
-			kitchen: '',
-			licenseCategories: {},
-			licenses: [],
-			sleepingArrangements: this.mapSleepingArrangements(ownerRezListing),
-			location: this.mapLocation(ownerRezListing),
-			photos: this.mapPhotos(ownerRezListing),
-			pool: false,
-			propertyType,
-			roomConfigurations: [],
-			sleepMax: this.safeParseInt(
-				ownerRezListing?.lodgingConfiguration?.maximumOccupancyRule?.guests?.toString(),
-				0,
-			),
-			specialTerms: '',
-			squareFeet: this.safeParseFloat(ownerRezListing?.content?.unit?.areaUnit),
-			timezone: null,
-			view: '',
-		};
-	}
-
-	/**
 	 * Maps an OwnerRez listing to a database Listing, including calendar data
 	 * @param partner Partner object
 	 * @param ownerRezListing OwnerRez listing data
+	 * @param lodgingConfigDefaults Account-level defaults from OwnerRez
 	 * @returns Promise resolving to the mapped Listing with calendar data
 	 */
-	async mapOwnerRezListingToDBListing(partner: Partner, ownerRezListing: OwnerRezListing): Promise<Listing> {
+	async mapOwnerRezListingToDBListing(
+		partner: Partner,
+		ownerRezListing: OwnerRezListing,
+		lodgingConfigDefaults?: OwnerRezLodgingConfigurationIndex | null,
+	): Promise<Listing> {
 		const logPrefix = this.getLogPrefix(partner.name, ownerRezListing);
 
 		try {
@@ -668,7 +767,7 @@ export class OwnerRezParserService {
 			}
 
 			// Map the listing structure
-			const listing = await this.mapListing(host, partner, ownerRezListing);
+			const listing = await this.mapListing(host, partner, ownerRezListing, lodgingConfigDefaults);
 			this.logger.debug(`${logPrefix} Core mapping completed, processing calendar data`);
 
 			// Process calendar data

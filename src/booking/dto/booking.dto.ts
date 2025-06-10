@@ -1,5 +1,5 @@
 import { MongoId } from '@/core/types';
-import { IsEnum, IsBoolean, IsNested, IsNumber, IsString, IsUUID } from '@hippo-oss/nest-dto/openapi';
+import { IsEnum, IsBoolean, IsNested, IsNumber, IsString } from '@hippo-oss/nest-dto/openapi';
 import { IsMongoId } from 'class-validator';
 import { JoiSchema, JoiSchemaOptions } from 'joi-class-decorators';
 import { BookingStatus } from '../booking.schema';
@@ -21,16 +21,13 @@ export class CreateBookingDto {
 	@IsMongoId()
 	quoteId: MongoId;
 
-	@IsUUID({ optional: true })
-	v3AccountId?: string;
-
 	@IsString({ optional: true, example: new mongoose.Types.ObjectId() })
 	@IsMongoId()
-	guest?: string;
+	accountId: MongoId;
 
-	@IsString({ optional: true, example: new mongoose.Types.ObjectId() })
-	@IsMongoId()
-	user?: string;
+	// @IsString({ optional: true, example: new mongoose.Types.ObjectId() })
+	// @IsMongoId()
+	// guest?: string;
 
 	@IsBoolean({ optional: true })
 	klarna?: boolean;
@@ -54,6 +51,14 @@ export class UpdateHostBookingStatusDto {
 	@IsString()
 	@IsMongoId()
 	host: string;
+}
+
+@JoiSchemaOptions({
+	allowUnknown: true,
+})
+export class UpdateHostBookingStatusOnlyDto {
+	@IsEnum({ enum: HostBookingStatus })
+	status: HostBookingStatus;
 }
 
 @JoiSchemaOptions({

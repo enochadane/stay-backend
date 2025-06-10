@@ -1,5 +1,6 @@
 import { MiddlewareConsumer, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { SentryModule } from '@sentry/nestjs/setup';
 import { ConfigurationSchema } from './config/configuration';
 import { DatabaseModule } from './database/database.module';
 import { InventoryModule } from './inventory/inventory.module';
@@ -29,7 +30,6 @@ import { ReferralCodeModule } from './referral_code/referral-code.module';
 import { ReferralModule } from './referral/referral.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 import { PictureModule } from './picture/picture.module';
 import { AggregatorManagerModule } from './aggregator_manager/aggregator-manager.module';
 import { LicenseModule } from './license/license.module';
@@ -37,6 +37,7 @@ import { WishListModule } from './wish_list/wish-list.module';
 import { PropertyInfoCaptureModule } from './property_info_capture/property-info-capture.module';
 import { MarketingDMAModule } from './marketing_dma/marketing-dma.module';
 import { CustomThrottlerGuard } from './guards/custom-throttler.guard';
+import { TypesModule } from './types/types.module';
 
 /**
  * Main application module that imports and configures all feature modules.
@@ -47,6 +48,7 @@ import { CustomThrottlerGuard } from './guards/custom-throttler.guard';
 @Module({
 	imports: [
 		// NestLoggerModule,
+		SentryModule.forRoot(),
 		ConfigModule.forRoot({
 			isGlobal: true,
 			validationSchema: ConfigurationSchema,
@@ -82,17 +84,12 @@ import { CustomThrottlerGuard } from './guards/custom-throttler.guard';
 		LicenseModule,
 		ThrottlerModule.forRoot({
 			throttlers: [{ limit: 10, ttl: 5000 }],
-			storage:
-				process.env.ENVIRONMENT === 'local'
-					? undefined
-					: new ThrottlerStorageRedisService({
-							host: process.env.REDIS_HOST || 'redis',
-						}),
 		}),
 		AggregatorManagerModule,
 		WishListModule,
 		PropertyInfoCaptureModule,
 		MarketingDMAModule,
+		TypesModule,
 	],
 	providers: [
 		{

@@ -13,7 +13,9 @@ import { NextpaxService } from './aggregators/nextpax/nextpax.service';
 import { RentalsUnitedModule } from './aggregators/rentals_united/rentals-united.module';
 import { RentalsUnitedService } from './aggregators/rentals_united/rentals-united.service';
 import { MigrationModule } from '@/migration/migration.module';
+import { JuneHomesModule } from './aggregators/june_homes/june-homes.module';
 
+// cspell:words june
 /**
  * Module for managing aggregator functionalities within the application.
  * This module serves as a central point for integrating various aggregator services,
@@ -29,6 +31,7 @@ import { MigrationModule } from '@/migration/migration.module';
 		OwnerRezModule,
 		NextpaxModule,
 		RentalsUnitedModule,
+		JuneHomesModule,
 		MigrationModule,
 	],
 	providers: [

@@ -17,7 +17,7 @@ import mongoose from 'mongoose';
 })
 export class CreatePartnerDto {
 	@IsString({ example: 'hostaway' })
-	@IsIn(['hostaway', 'ownerrez', 'nextpax', 'rentals_united'])
+	@IsIn(['hostaway', 'ownerrez', 'nextpax', 'rentals_united', 'junehomes'])
 	aggregator: string;
 
 	@IsString()

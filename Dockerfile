@@ -1,22 +1,34 @@
+FROM node:22-alpine AS builder
+
+WORKDIR /usr/src/app
+
+# Install dependencies only (layer caching)
+COPY package.json yarn.lock ./
+RUN apk add --no-cache git \
+    && yarn install --frozen-lockfile --production=false
+
+# Copy source files
+COPY . .
+
+# Build the app
+RUN yarn build
+
+# --- Production image ---
 FROM node:22-alpine
 
 WORKDIR /usr/src/app
 
-COPY package.json ./
-COPY yarn.lock ./
+# Install only production dependencies
+COPY package.json yarn.lock ./
+RUN apk add --no-cache git \
+    && yarn install --frozen-lockfile --production=true
 
-ENV NODE_ENV production
+# Copy built files from builder
+COPY --from=builder /usr/src/app/dist ./dist
 
-RUN apk add git
+# Copy any other needed files (e.g., migrations, public assets)
+# COPY --from=builder /usr/src/app/public ./public
 
-RUN npm pkg delete scripts.prepare
+ENV NODE_ENV=production
 
-RUN yarn install --frozen-lockfile --prod
-
-COPY . .
-
-RUN yarn global add @nestjs/cli
-
-RUN yarn build
-
-CMD [ "node", "dist/main.js" ]
+CMD ["node", "dist/main.js"]

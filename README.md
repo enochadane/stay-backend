@@ -217,7 +217,7 @@ Alternatively, these specific migrations can be triggered manually via REST API 
 The project includes a script to generate an example environment file:
 
 ```bash
-yarn env_ex
+yarn generate:env
 ```
 
 ## 🏃‍♂️ How to Start
@@ -330,6 +330,62 @@ vault kv list secret/
 ```
 
 Refer to the official HashiCorp documentation for more details on Vault-Kubernetes integration: [Manage Kubernetes native secrets with the Vault Secrets Operator](https://developer.hashicorp.com/vault/tutorials/kubernetes/vault-secrets-operator)
+
+## 🔄 Deployment Management
+
+To find and restart a deployment in Kubernetes, follow these steps:
+
+### 1. List Available Clusters
+
+Use DigitalOcean CLI to list all available clusters:
+
+```bash
+doctl kubernetes clusters list
+```
+
+This will show all available clusters with their IDs, names, regions, and other details.
+
+### 2. Switch Between Clusters
+
+The context name format combines the region and cluster name:
+
+```bash
+kubectl config use-context do-<region>-<cluster-name>
+```
+
+For example: `do-tor1-production-cluster`
+
+### 3. Switch to the Appropriate Cluster Context
+
+```bash
+kubectl config use-context do-tor1-production-cluster
+```
+
+### 4. List All Available Deployments
+
+```bash
+kubectl get deployments
+```
+
+### 5. Restart a Specific Deployment
+
+```bash
+kubectl rollout restart deployment <deployment-name>
+```
+
+Replace `<deployment-name>` with the name of the deployment you want to restart from the list obtained in the previous step.
+
+### 6. Check Pod Status
+
+To verify the status of all running pods in the current cluster:
+
+```bash
+kubectl get pods
+```
+
+This will display a list of all pods with their status, restarts, and age. Use this to quickly identify if any pods are down or experiencing issues.
+
+A healthy pod should show `Running` in the STATUS column. Other statuses like `CrashLoopBackOff`, `Error`, or `Pending` may indicate problems that need attention.
 
 ## Database
 

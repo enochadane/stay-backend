@@ -348,10 +348,13 @@ export class Fee extends Base {
 }
 
 /**
- * Class representing a property listing in the system.
- * Extends the Base class to provide comprehensive property management,
- * including booking settings, availability, pricing, and property details.
- * Supports multiple provider types (platform/PMS) and manages relationships
+ * This is the main listing object.
+ * It describes accommodations from a variety of providers.
+ *
+ * Ideally, we don't have to modify this class when we add a new provider.
+ *
+ * This is our canonical object for accommodations,
+ * and it may be augmented with extra relationships involving users
  * with hosts and parent listings.
  */
 @BaseSchema()
@@ -843,6 +846,7 @@ export class Listing extends Base {
 
 export const ListingSchema = BaseSchemaFactory.createForClass(Listing);
 
+// Preserve all original indexes
 ListingSchema.index({ location: '2dsphere' }, { name: 'location2dsphereIndex' });
 ListingSchema.index({ location: '2d' }, { name: 'location2dIndex' });
 ListingSchema.index({ 'status.open': 1 }, { name: 'statusIndex' });
@@ -853,8 +857,144 @@ ListingSchema.index({ 'content.childrenOk': 1 }, { name: 'childrenOkIndex' });
 ListingSchema.index({ 'content.petsAllowed': 1 }, { name: 'petsAllowedIndex' });
 ListingSchema.index({ 'content.location.address.city': 1 }, { name: 'cityIndex' });
 ListingSchema.index({ 'content.location.address.region': 1 }, { name: 'regionIndex' });
+ListingSchema.index({ 'content.title': 1 }, { name: 'titleIndex' });
 ListingSchema.index({ lastStatusUpdate: 1 }, { name: 'lastStatusUpdate' });
 ListingSchema.index({ searchScore: 1 });
+
+// Existing single-field indexes
+ListingSchema.index({ provider: 1 }, { name: 'providerIndex' });
+ListingSchema.index({ 'content.location.address.province': 1 }, { name: 'provinceIndex' });
+ListingSchema.index({ userId: 1 }, { name: 'userIdIndex' }); // Host ID
+ListingSchema.index({ 'status.published': 1 }, { name: 'publishedStatusIndex' }); // Assuming isPublished maps to status.published
+ListingSchema.index({ createdAt: -1 }, { name: 'createdAtIndex' }); // For default sort
+ListingSchema.index({ scottStay: 1 }, { name: 'scottStayIndex' }); // Add index for scottStay field
+
+// Add additional indexes for query optimization
+ListingSchema.index({ bookingType: 1 }, { name: 'bookingTypeIndex' });
+ListingSchema.index({ host: 1 }, { name: 'hostIndex' });
+ListingSchema.index({ listingId: 1 }, { name: 'listingIdIndex' });
+ListingSchema.index({ oldListingId: 1 }, { name: 'oldListingIdIndex' });
+ListingSchema.index({ deleted: 1 }, { name: 'deletedIndex' });
+
+// Add optimized compound indexes for common query patterns
+ListingSchema.index({ deleted: 1, 'status.published': 1 }, { name: 'deletedPublishedIndex' });
+ListingSchema.index({ deleted: 1, host: 1 }, { name: 'deletedHostIndex' });
+ListingSchema.index({ deleted: 1, provider: 1 }, { name: 'deletedProviderIndex' });
+ListingSchema.index({ deleted: 1, createdAt: -1 }, { name: 'deletedCreatedAtIndex' });
+ListingSchema.index({ deleted: 1, 'content.location.address.city': 1 }, { name: 'deletedCityIndex' });
+ListingSchema.index({ deleted: 1, 'content.location.address.province': 1 }, { name: 'deletedProvinceIndex' });
+ListingSchema.index({ deleted: 1, 'content.location.address.country': 1 }, { name: 'deletedCountryIndex' });
+ListingSchema.index({ deleted: 1, scottStay: 1 }, { name: 'deletedScottStayIndex' }); // Add compound index for deleted + scottStay
+
+// New optimized indexes for the performance issues found in the explain plan
+ListingSchema.index({ deleted: 1, scottStay: 1, createdAt: -1 }, { name: 'optimized_listing_search_index' });
+
+// Compound index for most common search patterns
+ListingSchema.index(
+	{ deleted: 1, 'status.published': 1, provider: 1, createdAt: -1 },
+	{ name: 'optimized_admin_listings_index' },
+);
+
+// Index for full-text search with common filter fields
+ListingSchema.index(
+	{ deleted: 1, scottStay: 1, provider: 1, 'status.published': 1 },
+	{ name: 'optimized_scott_stay_search' },
+);
+
+// Add host lookup optimization indexes
+ListingSchema.index({ deleted: 1, host: 1 }, { name: 'host_lookup_optimization' });
+
+ListingSchema.index({ deleted: 1, host: 1, createdAt: -1 }, { name: 'host_lookup_with_date' });
+
+// Add specific index for Scott Stay filtering with host lookup
+ListingSchema.index({ deleted: 1, scottStay: 1, host: 1 }, { name: 'scott_stay_host_lookup' });
+
+// Add specific index for the Scott Stay filter that should be preferred by MongoDB
+ListingSchema.index(
+	{ deleted: 1, scottStay: 1 },
+	{
+		name: 'deletedScottStayIndex',
+		background: true,
+	},
+);
+
+// Add compound indexes for booking type filtering
+ListingSchema.index({ deleted: 1, bookingType: 1 }, { name: 'deletedBookingTypeIndex' });
+ListingSchema.index({ deleted: 1, bookingType: 1, createdAt: -1 }, { name: 'deletedBookingTypeCreatedAtIndex' });
+ListingSchema.index({ deleted: 1, bookingType: 1, provider: 1 }, { name: 'deletedBookingTypeProviderIndex' });
+ListingSchema.index(
+	{ deleted: 1, bookingType: 1, 'status.published': 1 },
+	{ name: 'deletedBookingTypePublishedIndex' },
+);
+
+// Special index for sorting Scott Stay results by creation date
+ListingSchema.index(
+	{ deleted: 1, scottStay: 1, createdAt: -1 },
+	{
+		name: 'scott_stay_date_index',
+		background: true,
+	},
+);
+
+// Compound index for Scott Stay plus pagination
+ListingSchema.index(
+	{ scottStay: 1, createdAt: -1 },
+	{
+		name: 'scott_stay_pagination_index',
+		background: true,
+		partialFilterExpression: { deleted: false },
+	},
+);
+
+// Keep the existing text indexes
+ListingSchema.index(
+	{
+		'content.title': 'text',
+		'content.description': 'text',
+		'content.location.address.city': 'text',
+		'content.location.address.province': 'text',
+		'content.location.address.country': 'text',
+		listingId: 'text',
+	},
+	{
+		name: 'listing_text_search',
+		weights: {
+			'content.title': 10,
+			'content.description': 5,
+			'content.location.address.city': 3,
+			listingId: 10,
+		},
+	},
+);
+
+// Enhance the search index with additional fields and optimized weights
+ListingSchema.index(
+	{
+		'content.title': 'text',
+		'content.description': 'text',
+		'content.location.address.city': 'text',
+		'content.location.address.province': 'text',
+		'content.location.address.country': 'text',
+		'content.location.address.postalCode': 'text',
+		listingId: 'text',
+		oldListingId: 'text',
+		'paymentDetails.subscriptionId': 'text',
+	},
+	{
+		weights: {
+			'content.title': 10,
+			'content.description': 5,
+			'content.location.address.city': 3,
+			'content.location.address.province': 2,
+			'content.location.address.country': 1,
+			'content.location.address.postalCode': 1,
+			listingId: 5,
+			oldListingId: 3,
+			'paymentDetails.subscriptionId': 2,
+		},
+		name: 'listing_search_index',
+	},
+);
 
 ListingSchema.virtual('stayReviews', {
 	ref: 'Review',

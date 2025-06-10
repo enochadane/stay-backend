@@ -6,3 +6,13 @@ dist
 .vscode
 pino.log
 .env
+.env.*
+
+.local
+.husky
+.local-full
+.qodo
+.sql
+.sql-full
+node_modules
+scripts

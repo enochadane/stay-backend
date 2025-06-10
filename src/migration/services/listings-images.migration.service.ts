@@ -11,13 +11,13 @@ import axios from 'axios';
 import { uuid, wait } from '@/core/utils';
 import { UploadOptions } from 'imagekit/dist/libs/interfaces';
 
-const PARALLEL_BATCHES = 1;
+const PARALLEL_BATCHES = 2;
 const BATCH_SIZE = 1;
-const MAX_CONCURRENT = 1;
-const MAX_CONCURRENT_DOWNLOAD_UPLOAD = 1;
-const MIN_TIME_DOWNLOAD_UPLOAD = 2 * 1000; // 2 seconds
+const MAX_CONCURRENT = 5;
+const MAX_CONCURRENT_DOWNLOAD_UPLOAD = 5;
+const MIN_TIME_DOWNLOAD_UPLOAD = 10 * 1000; // 10 seconds
 const MAX_RETRIES = 10;
-const MAX_DELAY = 5 * 60 * 1000; // 5 minutes
+const MAX_DELAY = 10 * 60 * 1000; // 10 minutes
 
 @Injectable()
 export class ListingImagesMigrationService {
