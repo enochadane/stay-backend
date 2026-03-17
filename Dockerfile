@@ -11,7 +11,7 @@ RUN apk add --no-cache git \
 COPY . .
 
 # Build the app
-RUN yarn build
+RUN NODE_OPTIONS="--max-old-space-size=4096" yarn build
 
 # --- Production image ---
 FROM node:22-alpine
